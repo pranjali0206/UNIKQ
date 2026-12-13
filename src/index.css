@@ -1,0 +1,707 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/* Self-hosted variable fonts; browsers download only the latin subset for English. */
+@import '@fontsource-variable/sora/wght.css';
+@import '@fontsource-variable/manrope/wght.css';
+
+/* ------------------------------------------------------------------------ */
+/* Design tokens                                                            */
+/* ------------------------------------------------------------------------ */
+@theme {
+  /* Only brand colours exist. */
+  --color-*: initial;
+
+  --color-navy: #0b2545;
+  --color-navy-2: #13315c;
+  --color-sky: #00ccff;
+  --color-sky-deep: #007a99;
+  --color-sky-soft: #ccf4fe;
+  --color-paper: #ffffff;
+  --color-mist: #f3f7fb;
+  --color-muted: #55657c;
+  --color-line: #d6e1ec;
+  --color-on-navy-muted: #c9d8ea;
+  --color-error: #c0392b;
+
+  --font-*: initial;
+  --font-heading:
+    'Sora Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans:
+    'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+
+  --radius-input: 12px;
+  --radius-card: 16px;
+  --radius-tile: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgb(11 37 69 / 0.06), 0 10px 28px -14px rgb(11 37 69 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(11 37 69 / 0.06), 0 28px 54px -22px rgb(11 37 69 / 0.38);
+
+  --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --container-site: 1180px;
+}
+
+:root {
+  --gutter: 20px;
+  --nav-h: 72px;
+  --section-pad: 60px;
+  --dur-reveal: 700ms;
+  --focus-ring: var(--color-navy);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (width >= 1024px) {
+  :root {
+    --section-pad: 96px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background-color: var(--color-sky-soft);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+/* Type */
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@utility text-h3 {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@utility text-lede {
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.6;
+}
+@utility text-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Layout and surfaces */
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility section-pad {
+  padding-block: var(--section-pad);
+}
+@utility surface-navy {
+  background-color: var(--color-navy);
+  color: var(--color-paper);
+  --focus-ring: var(--color-paper);
+}
+@utility bg-hero {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(55% 60% at 85% 10%, rgb(0 204 255 / 0.28), transparent 70%),
+    radial-gradient(45% 50% at 0% 100%, rgb(0 122 153 / 0.3), transparent 70%),
+    linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-2) 100%);
+}
+/* Faint blueprint grid with a finer sub-grid. */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(rgb(0 122 153 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 122 153 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(0 122 153 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 122 153 / 0.035) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+}
+
+@layer components {
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.05;
+  }
+  .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-navy);
+    color: var(--color-paper);
+    font-weight: 700;
+    --focus-ring: var(--color-sky);
+    transform: translateY(-160%);
+    transition: transform 200ms var(--ease-reveal);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+  /* Line-mask heading reveal: words rise from behind masks, line by line. */
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .split-word > span {
+    display: inline-block;
+    transform: translateY(110%);
+  }
+  .split-ready .split-word > span {
+    animation: split-rise var(--dur-reveal) var(--ease-reveal) forwards;
+    animation-delay: calc(var(--line, 0) * 110ms + var(--split-delay, 0ms));
+  }
+  @keyframes split-rise {
+    to {
+      transform: translateY(0);
+    }
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.22;
+    transform: scale(0);
+    animation: ripple 600ms var(--ease-reveal) forwards;
+    pointer-events: none;
+  }
+  @keyframes ripple {
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  /* Hand-drawn look for outline icons (filter defined once in HomePage). */
+  .hand-drawn {
+    filter: url(#hand-drawn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .split-word > span {
+    transform: none;
+  }
+}
+
+/* Hero banner autoplay progress (duration set inline to match the carousel). */
+@keyframes banner-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.banner-progress {
+  animation: banner-progress linear forwards;
+}
+
+/* SketchCanopy: each stroke draws on once, in sequence (delay set inline). */
+@keyframes sketch-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+.sketch-stroke {
+  stroke-dasharray: 1;
+  animation: sketch-draw 1.1s ease-in-out both;
+}
+
+/* Soft navy shadow so light text holds up over the lighter hero photos. */
+@utility text-legible {
+  text-shadow:
+    0 1px 2px rgb(11 37 69 / 0.35),
+    0 4px 24px rgb(11 37 69 / 0.45);
+}
+
+/* Product collage: the article under each name is revealed on hover/focus only
+   where a precise pointer exists, the screen is 640px or wider and motion is
+   welcome. On phones, touch screens and under reduced motion it is always shown. */
+@custom-variant hover-reveal {
+  @media (width >= 640px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* While one product tile is hovered or keyboard-focused, the others dim to 70%.
+   Mouse/trackpad only: touch screens have no hover state to dim from. */
+.product-tile {
+  transition: opacity 300ms var(--ease-reveal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-collage:has(.product-tile:hover, .product-tile :focus-visible)
+    .product-tile:not(:hover):not(:has(:focus-visible)) {
+    opacity: 0.7;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Why us (#why-us): navy band, neon tiles. Scoped to .why-* classes.        */
+/* Motion uses transform and opacity; hover changes transform, opacity,      */
+/* background-position and box-shadow only.                                  */
+/* ------------------------------------------------------------------------ */
+
+/* Blueprint grid: thin white lines at 5%. Drifts with scroll (transform, set inline). */
+.why-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+}
+
+/* Gradient-filled text: "UNIKQ" in the heading. */
+.why-gradient-text {
+  background-image: linear-gradient(90deg, var(--color-sky), var(--color-paper));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Highlighted phrases in the paragraph. */
+.why-phrase {
+  color: var(--color-paper);
+  text-decoration: underline 1px var(--color-sky);
+  text-underline-offset: 5px;
+}
+
+/* Glass tile with a sky hairline border. */
+.why-tile {
+  position: relative;
+  border: 1px solid rgb(0 204 255 / 0.35);
+  border-radius: var(--radius-card);
+  background-color: rgb(255 255 255 / 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition:
+    transform 350ms var(--ease-reveal),
+    box-shadow 350ms var(--ease-reveal);
+}
+/* Solid sky border, faded in on hover or focus. */
+.why-tile::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-sky);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms var(--ease-reveal);
+}
+.why-tile:focus-within {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px var(--color-sky),
+    0 0 18px rgb(0 204 255 / 0.55),
+    0 0 48px rgb(0 204 255 / 0.25);
+}
+.why-tile:focus-within::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .why-tile:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 0 0 1px var(--color-sky),
+      0 0 18px rgb(0 204 255 / 0.55),
+      0 0 48px rgb(0 204 255 / 0.25);
+  }
+  .why-tile:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Travelling light: a conic gradient spun by transform, masked so only a
+   1.5px ring at the tile's edge shows. Starts once the tile has entered. */
+.why-ring {
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) + 1px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 800ms var(--ease-reveal);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.why-ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Wide enough that the lit wedge reaches every corner of any tile. */
+  width: calc(100% + 240px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    transparent 0turn 0.62turn,
+    rgb(0 204 255 / 0.95) 0.8turn,
+    #fff 0.88turn,
+    transparent 0.96turn
+  );
+  animation: why-orbit 6s linear infinite paused;
+  animation-delay: var(--ring-delay, 0s);
+}
+.why-tile.is-live .why-ring {
+  opacity: 1;
+}
+.why-tile.is-live .why-ring::before {
+  animation-play-state: running;
+}
+@keyframes why-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Layer clipped to the tile: cursor spotlight and the 800+ chart. */
+.why-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.why-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 204 255 / 0.2), transparent);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-reveal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .why-tile:hover .why-spot {
+    opacity: 1;
+  }
+}
+
+/* Stat numbers: sky to white, soft neon glow (drop-shadow keeps the
+   gradient fill clean, where a text-shadow would paint over it). */
+.why-stat-num {
+  /* 56px to 84px; on narrow phones it shrinks (11.5vw) so "800+" fits its tile. */
+  font-size: min(clamp(56px, 6vw, 84px), 11.5vw);
+  background-image: linear-gradient(180deg, var(--color-sky), var(--color-paper));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgb(0 204 255 / 0.45));
+}
+@media (forced-colors: active) {
+  .why-gradient-text,
+  .why-stat-num {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Feature titles: sky highlighter that wipes in behind the text. */
+.why-hl {
+  background-image: linear-gradient(90deg, rgb(0 204 255 / 0.25) 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-size: 200% 42%;
+  background-position: 100% 92%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-position 550ms var(--ease-reveal);
+}
+.why-tile:focus-within .why-hl {
+  background-position: 0 92%;
+}
+@media (hover: hover) {
+  .why-tile:hover .why-hl {
+    background-position: 0 92%;
+  }
+}
+
+/* Icons: 48px circle, sky ring, faint inner glow. */
+.why-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(0 204 255 / 0.7);
+  border-radius: 999px;
+  background-color: rgb(0 204 255 / 0.08);
+  box-shadow: inset 0 0 14px rgb(0 204 255 / 0.35);
+  color: var(--color-sky);
+}
+@media (hover: hover) {
+  .why-tile:hover .why-icon {
+    animation: why-pulse 650ms var(--ease-reveal);
+  }
+}
+@keyframes why-pulse {
+  40% {
+    transform: scale(1.12);
+    box-shadow:
+      inset 0 0 14px rgb(0 204 255 / 0.35),
+      0 0 22px rgb(0 204 255 / 0.6);
+  }
+}
+
+/* 7-21 dots: the line fills left to right, each dot lights as it arrives. */
+.why-dots-fill {
+  transform-origin: left center;
+  box-shadow: 0 0 8px rgb(0 204 255 / 0.8);
+}
+.why-dot-on {
+  box-shadow: 0 0 10px rgb(0 204 255 / 0.9);
+}
+
+/* Entrance states: hidden only when motion is welcome, so reduced motion
+   shows everything drawn and lit. */
+@media (prefers-reduced-motion: no-preference) {
+  .why-icon svg :is(path, line, circle, rect, polyline, polygon, ellipse) {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  .why-tile.is-live .why-icon svg :is(path, line, circle, rect, polyline, polygon, ellipse) {
+    animation: why-draw 1.2s var(--ease-reveal) forwards;
+  }
+  .why-chart-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .why-chart-area {
+    opacity: 0;
+  }
+  .why-tile.is-live .why-chart-line {
+    animation: why-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .why-tile.is-live .why-chart-area {
+    animation: why-fade 900ms ease-out 1.2s forwards;
+  }
+  .why-dots-fill {
+    transform: scaleX(0);
+  }
+  .why-dot-on {
+    opacity: 0;
+  }
+  .why-tile.is-live .why-dots-fill {
+    animation: why-fill 1.8s linear 0.2s forwards;
+  }
+  .why-tile.is-live .why-dot-on {
+    animation: why-fade 300ms ease-out forwards;
+    animation-delay: calc(0.2s + var(--i, 0) * 0.45s);
+  }
+
+  /* Button: a light sheen sweeps across every 5 seconds. */
+  .why-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.55) 50%,
+      transparent 70%
+    );
+    transform: translateX(-110%);
+    animation: why-sheen 5s ease-in-out 1.5s infinite;
+    pointer-events: none;
+  }
+}
+@keyframes why-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes why-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes why-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes why-sheen {
+  0% {
+    transform: translateX(-110%);
+  }
+  24%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+/* Button glow (kept sky fill and navy text). */
+.why-cta {
+  box-shadow: 0 0 24px rgb(0 204 255 / 0.4);
+}
+.why-cta:hover {
+  box-shadow: 0 0 34px rgb(0 204 255 / 0.6);
+}
+
+/* Reduced motion: static sky borders, no travelling light. */
+@media (prefers-reduced-motion: reduce) {
+  .why-tile {
+    border-color: var(--color-sky);
+  }
+  .why-ring {
+    display: none;
+  }
+}
+
+/* Benefits wheel. Colours come from the tokens only. */
+.wheel-blade {
+  outline: none;
+}
+.wheel-ring,
+.wheel-focus {
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-reveal);
+}
+.wheel-ring {
+  stroke: var(--color-sky);
+  stroke-width: 6;
+}
+.wheel-blade[aria-pressed='true'] .wheel-ring {
+  opacity: 1;
+}
+.wheel-focus {
+  stroke: var(--color-navy);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+}
+.wheel-blade:focus-visible .wheel-focus {
+  opacity: 1;
+}
+.wheel-hub {
+  fill: var(--color-paper);
+  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--color-navy) 16%, transparent));
+}
+.wheel-disc {
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-navy) 22%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-ring,
+  .wheel-focus {
+    transition: none;
+  }
+}
+
+/* Benefits wheel: how long until the tour moves on (transform only). */
+.wheel-timer {
+  animation: wheel-timer linear forwards;
+}
+@keyframes wheel-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Benefits wheel: while one blade is active, the other five go pale, so the
+   bright blade reads as a light travelling round the wheel. */
+.wheel-veil {
+  fill: var(--color-paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-reveal);
+}
+[data-active] .wheel-blade:not([aria-pressed='true']) .wheel-veil {
+  opacity: 0.5;
+}
+[data-active] .wheel-blade:not([aria-pressed='true']):hover .wheel-veil {
+  opacity: 0.2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-veil {
+    transition: none;
+  }
+}

@@ -1,0 +1,6 @@
+<!-- TODO(logo): interim monogram. Replace with the official canopy mark. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0B2545"/>
+  <path d="M20 18v16a12 12 0 0 0 24 0V18" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M20 50h24" stroke="#00CCFF" stroke-width="5" stroke-linecap="round"/>
+</svg>

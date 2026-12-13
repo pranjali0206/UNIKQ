@@ -1,0 +1,330 @@
+# UNIKQ Architectural Fabrics: homepage
+
+The UNIKQ homepage (route `/`), built with React 19, TypeScript, Vite, Tailwind CSS 4,
+Framer Motion, Lenis, roughjs and React Three Fiber. Its one job: get a quote enquiry through the
+form. Links to inner product pages (`/products/{slug}`) are
+placeholders; those pages are not part of this build. Blog articles open in place on the
+home page (see "Blog" below), so they need no pages of their own.
+
+## Setup
+
+You need Node 20 or newer. The site was built with Node 24.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # typecheck + lint (zero warnings) + production build into dist/
+npm run preview    # serve dist/ locally
+```
+
+| Script                                       | What it does                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------- |
+| `npm run lint`                               | ESLint, fails on any warning                                        |
+| `npm run format` / `format:check`            | Prettier (with Tailwind class sorting)                              |
+| `npm run check:contrast`                     | Checks every colour pairing on the page against WCAG                |
+| `npm run make:images`                        | Regenerates `public/og-image.png` and `public/apple-touch-icon.png` |
+| `node scripts/to-webp.mjs <in> <name> [w,w]` | Converts an image to WebP widths (default 800,1600), never upscales |
+
+## Where things live
+
+```
+src/data/          All copy and facts. Edit text here, never in components.
+  site.ts          Contact facts, hero (incl. banner labels), every section's copy, form, footer
+  nav.ts           Navbar and footer links
+  products.ts      The eight products: name, link slug, image key, short article
+  benefits.ts      The six benefits (number, title, text) and the photo in each wheel blade
+  process.ts       The five process steps
+  fabrics.ts       Fabric guide table and callouts
+  images.ts        Every image slot, plus the hero banners and their quotes
+src/components/    layout/, sections/, ui/ (sections/ProductTile.tsx is one collage tile)
+src/three/         The 3D tensile canopy (cloth simulation, textures, scene)
+src/hooks/         useBannerCarousel, useActiveSection, useCountUp, useTilt, useMediaQuery, …
+src/lib/           motion tokens, validation, submitEnquiry, smooth scroll, deferred mounting
+src/index.css      Design tokens (colours, fonts, radii, shadows) and global CSS
+```
+
+## Hero banners
+
+The hero shows the four banner images the client supplied, full-bleed and crossfading every
+6.5 seconds. Each has a short quote, set as plain text in the top-right corner (at the
+bottom on phones), which writes itself in word by word. The only remaining control is a
+pause button: anything that moves on its own must be stoppable (WCAG 2.2.2). Autoplay also
+pauses on hover and focus, stops while the hero is off screen, and is off for visitors who
+prefer reduced motion.
+
+Edit the images, alt text and quotes in `heroBanners` in `src/data/images.ts`.
+
+**Check before going live. These images are not cleared for use:**
+
+| Banner       | Concern                                                                                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pavilion     | Looks AI-generated. A watermarked copy ("豆包AI生成") with a phone number is in the same Downloads folder. Check the generator's licence for commercial use.                                         |
+| Plaza        | Looks AI-generated. Same check.                                                                                                                                                                      |
+| Lattice roof | This is the Centre Pompidou-Metz, a famous museum that UNIKQ did not build. It was saved from an Alibaba listing, and its rights are unknown. On UNIKQ's site it implies authorship. **Replace it.** |
+| Entrance     | A 736px save of unknown origin. Rights are unverified.                                                                                                                                               |
+
+The lattice-roof and entrance originals are only 736px wide. To keep them from looking soft
+on wide screens, `public/images/*-1472.webp` are 2x Lanczos upscales with light sharpening.
+They are still not true high-resolution images; replace them with originals of 1600px or more.
+
+## Client-supplied photos (not cleared)
+
+Six product cards and the three blog cards use photos the client saved to their Downloads
+folder on 13 Dec 2026. None is a UNIKQ project, and their rights are unknown. Several file
+names are other companies' pages. Each slot in `src/data/images.ts` keeps
+`placeholder: true` and names its source file. **Replace them with UNIKQ's own photos, or
+get permission, before going live.**
+
+| Slot              | Source file                                                               |
+| ----------------- | ------------------------------------------------------------------------- |
+| Car parking       | Car Parking Tensile Structures.jpg                                        |
+| Entrance canopy   | Stanford Vision Center – Palo Alto, CA \_ Tension Structures.jpg          |
+| Pergola           | roof top seatin.jpg                                                       |
+| Umbrella          | Malibu Shade Sails Sydney \_ Shade Sail & Shade Structures.jpg            |
+| Amphitheater      | Tensile Umbrella Structure Manufacturer & Supplier in Jammu & Kashmir.jpg |
+| Walkway           | Walkway Shade Canopy in Dubai & UAE \_ Pedestrian Walkway … .jpg          |
+| Blog: fabric      | download (57).jpg (fabric facade)                                         |
+| Blog: sustainable | Conservatory shade sail - Design of the Month - Shade Plus.jpg            |
+| Blog: load        | Wedding Dress \_ New Arrivals.jpg (cable-net sail; white frame trimmed)   |
+
+Not used: "Tensile Structure for Swimming Pool Roofing.jpg" (it carries another company's
+logo), plus "download (56).jpg" and "Urban Tensile Bridge …" (they look AI-generated, and
+neither shows one of the eight products). The blog photos are cropped to the card's 16:10 shape.
+
+The pool and retractable cards use free-licence placeholders from Wikimedia Commons, not
+UNIKQ work: shade sails over a splash pool in Budapest (Christo, CC BY-SA 4.0) and a
+freestanding retractable awning uploaded by its maker (Schmitz-Werke, CC BY-SA 4.0). Both
+are credited in the footer. The retractable card is 4:3 so the whole awning fits.
+
+## Replacing images
+
+1. `node scripts/to-webp.mjs photo.jpg product-pergola 800,1200` writes
+   `public/images/product-pergola-800.webp` and `-1200.webp`.
+2. In `src/data/images.ts`, set `file`, the real `width`/`height`, `alt`, `source` and
+   `photographer` on the slot (e.g. `pergola`). A slot with no `file` shows its drawing.
+3. Keep `placeholder: true` for stock or borrowed photos. Set it to `false` only for real
+   UNIKQ photos.
+
+Rules: use UNIKQ's own photos, or free-licence stock that you download and host yourself
+(never hotlinked). Pinterest is a mood board, not a source.
+
+Useful free-licence searches:
+[Pexels "canopy"](https://www.pexels.com/search/canopy/),
+[Unsplash "canopy tent"](https://unsplash.com/s/photos/canopy-tent),
+[Wikimedia Commons "tensile structures"](https://commons.wikimedia.org/wiki/Category:Tensile_structures).
+
+## Colour
+
+The accent is cyan, set only as tokens in `src/index.css`: `sky` #00CCFF, `sky-soft`
+#CCF4FE, `sky-deep` #007A99. Navy #0B2545 is the text on every cyan button and pill; white
+text never sits on cyan (1.6:1). On light backgrounds, small text, thin lines, rules and small
+icons use `sky-deep`; cyan is for fills, thick bars, large shapes and anything on navy. The
+FAQ's sky-soft background is used at 50% over white. `npm run check:contrast` lists every
+pairing.
+
+## Logo
+
+Put the official files in `src/assets/`:
+
+- `logo-dark.svg`: navy logo for light backgrounds (navbar)
+- `logo-light.svg`: white logo for dark backgrounds (footer)
+- `logo-mark.svg`: the canopy mark alone (the preloader draws its strokes)
+
+`src/lib/logo.ts` picks them up automatically. Until then the site shows the text wordmark
+"UNIKQ" with a sky rule. Also replace `public/favicon.svg`, which is an interim "U" monogram.
+Every spot that needs the logo is marked `TODO(logo)`.
+
+## Connecting the quote form
+
+`src/lib/submitEnquiry.ts` POSTs the form as JSON to `VITE_ENQUIRY_ENDPOINT`:
+
+```bash
+# .env.local
+VITE_ENQUIRY_ENDPOINT=https://your-endpoint.example/enquiries
+```
+
+Any endpoint that accepts JSON works: a form service (Formspree, Basin, Getform), a
+serverless function that emails the team, or a CRM webhook. The payload:
+
+```json
+{ "name": "", "phone": "", "structure": "", "area": "", "message": "", "source": "unikq-homepage" }
+```
+
+A 2xx response shows the success message. While no endpoint is set, the form says that
+nothing was sent. It never shows a false "sent" message. **Connect it before launch:** the
+form is now the only way to get in touch (see "Contact details" below).
+
+## Contact details (removed)
+
+At the client's request (13 Dec 2026) the site shows **no phone number, WhatsApp, email or
+address**: the details in the original brief belonged to another business, not UNIKQ. That
+removed the Call and WhatsApp buttons (floating stack and phone bar), the contact list in the
+Contact section, the footer's contact column, the WhatsApp fallback in the form, and the
+phone, email and address in the structured data (now `Organization`, not `LocalBusiness`).
+The phone bar now holds one "Get free quote" button. The hero, footer, page title and share
+image no longer name a city or region.
+
+To add UNIKQ's own details later, put them in `site` in `src/data/site.ts` and bring the
+buttons back where needed.
+
+## Decisions I made where the brief was silent
+
+**Hero**
+
+- The banner backdrop has scroll and pointer parallax and a slow push-in, and is revealed
+  by a navy wipe (transform only).
+- The navy scrim is light. It is dense only behind the text column (left on desktop, top on
+  phones) and in the quote corner, so the photos stay clear. Text carries a soft navy shadow
+  (`text-legible`) so it stays readable over bright photos.
+- The quote card with counter and previous/next buttons was removed at the client's
+  request. The pause button remains for accessibility.
+- The hero eyebrow is paper white, not sky, because it sits over photos. The hero CTAs rise
+  behind a clip instead of fading: a fade blends the sky button into the navy while it runs.
+- The hero curve below is mist, so it flows into Products.
+
+**Products (collage)**
+
+- The eight products sit in independent masonry columns, so a short tile never leaves a gap
+  under it: three columns on desktop (the heading tops the first), two on tablets, one on
+  phones. On phones the tiles change width and alternate left and right for the same uneven
+  rhythm. The tables are `COLUMNS` and `TILES` in `src/components/sections/Products.tsx`.
+- On desktop the second and third columns start lower and drift at different speeds as you
+  scroll (not under reduced motion).
+- Each tile is one link, labelled by the product name and described by its short article. The
+  article shows on hover or focus. On touch screens, below 640px and under reduced motion it
+  is always visible, and the navy gradient then covers the whole tile so the text stays
+  readable.
+- The articles describe what each product is. They contain no figures or claims. The "U"
+  badge is a stand-in for the logo mark.
+
+**Benefits (photo wheel)**
+
+- One SVG wheel of six blades, each a window onto its own photo, with a white hub. The hub
+  shows the active benefit's number and title. The wheel is the same on every screen; only
+  its size changes.
+- The tour moves by itself: 1.2s after the wheel comes on screen, then every 3.5s, the next
+  blade lifts and gets a cyan outline, the other five go pale, its number disc turns cyan
+  and grows, and the hub and caption change. It runs only while the wheel is on screen. It
+  does not pause for the mouse (the section is so wide the pointer is nearly always over it),
+  only for keyboard focus. Picking a blade or a benefit stops it for good. A Pause/Play
+  button sits under the wheel (WCAG 2.2.2). Under reduced motion it starts paused.
+- On desktop (1024px and up) the six benefits sit around the wheel, each beside its own
+  blade: 01-03 down the right, 06-04 down the left, the top and bottom ones leaning in to
+  follow the circle. The active one is outlined, with a cyan bar showing time to the next
+  step. On phones and tablets a caption sits under the wheel, with the list below it.
+- Blades, discs and list items are buttons (`aria-pressed`); arrow keys, Home and End move
+  round the wheel, and Escape clears it. The live region is silent while the tour plays.
+- **The photos are placeholders** from Wikimedia Commons, none of them UNIKQ work. Their
+  licences require credit: it is in the footer's collapsed "Photo credits" line, which lists
+  every free-licence photo on the page. Keep it while they are used. Photo 06
+  shows a roof being taken down, not put up. To replace one, add the webp to
+  `public/images`, update `benefit01`-`benefit06` in `src/data/images.ts`, and set
+  `fit` in `src/data/benefits.ts` if the blade should show a different part of it.
+
+**Blog (articles open in place)**
+
+- Clicking a card grows it to fill the screen: its frame, photo and title move into place
+  (shared layout animation) and the article fades in below. Escape, the close button or a
+  click on the dim backdrop shrinks it back, and focus returns to the card. The page behind
+  is locked while it is open, and Tab stays inside the article.
+- The article text is in `src/data/blog.ts`. It uses only facts already on the site (fabric
+  guide, benefits, how it works, the install time). The fabric article shows the same
+  comparison table as the Fabric guide. Reading time is worked out from the word count.
+- Each article ends with "Get free quote", which closes it and scrolls to the form, and a
+  link to the related home-page section.
+
+**Fabric guide**
+
+- On phones the table scrolls sideways. Choosing PVC, PVDF or PTFE slides it so that
+  fabric's column sits beside the property names, which stay pinned on the left.
+
+**Why us**
+
+- Navy section with a 12% sky glow and a faint grid that drifts with scroll. The tiles are
+  glass with a sky border; a light travels round each border once every 6s, each tile
+  starting at a different point. Tiles lift 6px and glow on hover or keyboard focus, and a
+  spotlight follows a mouse pointer (never on touch).
+- The two stats count up once. Their size is `clamp(56px, 6vw, 84px)`, capped at 11.5vw so
+  "800+" still fits its tile on 360-390px phones (about 41px there).
+- "UNIKQ" in the heading, and "One team" and "clear pricing" in the paragraph, are
+  highlighted. The phrases are listed in `whyUs` in `src/data/site.ts`.
+- The process timeline below was recoloured for the navy background.
+- Under reduced motion the borders are plain sky: nothing travels, counts or drifts.
+
+**How it works (3D)**
+
+- The cloth is a Verlet simulation with pre-stress, settled before first paint. Load path is
+  on by default; wind runs from Calm to Strong.
+- Labels are a projected DOM overlay instead of drei `<Html>`, which failed to render the first
+  label.
+- three.js is pinned to 0.182: React Three Fiber 9.8 still uses `THREE.Clock`, which three
+  r183 deprecates with a console warning. Shadows use `percentage`, because PCFSoft was
+  removed.
+- The scene is a lazy chunk (about 250 kB gzipped). It loads only when the section is within
+  600px of the viewport, and stops rendering off screen. Vite's chunk-size warning limit is
+  raised to 1000 kB for that chunk only. WebGL support is checked at that moment too, not on
+  page load.
+- Visitors with reduced motion, or without WebGL, see a static SVG diagram instead.
+- The 3D materials (steel, concrete, warm key light) use colours outside the brand palette,
+  so they read as real materials.
+
+**Other sections**
+
+- In Why us, the last two tiles span two columns.
+- Section edges fade into each other with gradient bands.
+- The FAQ accordion animates its height, as the brief asked.
+- Contact is styled as a sketchbook page:
+  - graph-paper ground and pencil drawings of canopies with dimensions;
+  - a pencil underline under the heading, and a "Start here" note with an arrow to the form;
+  - masking-tape strips, and pencil outlines on the form and each field.
+  - Field outlines turn sky on focus and red on error. The real border stays transparent,
+    except in Windows high-contrast mode.
+- Services in the footer are plain text, since there are no service pages yet.
+- The floating "Top" button's label opens with a clip-path reveal. On phones a bottom bar
+  holds one "Get free quote" button, hidden while the form is on screen.
+- Structured data (Organization and FAQPage JSON-LD) is generated at build time from
+  `src/data` by a small Vite plugin, so it can never drift from the page copy.
+
+**Performance**
+
+- Sections below the hero mount one per idle task (`src/lib/deferredMount.ts`) instead of all
+  in the first render. Content is unchanged. An in-page link or a deep link (`/#faq`) mounts
+  everything first and then scrolls.
+- The preloader's state lives in its own wrapper. When it finishes, only the components that
+  read it re-render, not the whole page.
+- The preloader runs once per session and was shortened to about 2.1s. It never runs under
+  reduced motion.
+- Sketch strokes are generated only near the viewport and drawn with one CSS keyframe, not
+  ~50 animated components.
+
+## Testing done
+
+These checks ran in headless Chrome against `npm run preview`:
+
+- **Widths:** 360, 390, 768, 1024, 1440 and 1920px, plus reduced motion at 1024 and 1440px.
+- **Layout:** no horizontal scroll; one h1, eight h2s, every section labelled; all tap
+  targets at least 44px.
+- **Behaviour:** no console errors or warnings; every reveal ends visible; stats reach "800+"
+  and "7-21"; JSON-LD is present. The benefits tour advances, holds on hover, pauses, stops
+  when a benefit is picked, and stays still under reduced motion. No product tiles overlap,
+  and every photo loads.
+- **3D:** all four model labels render inside the canvas. Under reduced motion the static
+  diagram shows instead.
+- **Build:** `npm run build` has zero TypeScript errors, zero lint warnings and no build
+  warnings. `npm run check:contrast` passes for every pairing in use.
+
+Lighthouse 12, mobile, three runs on the final build:
+
+| Category       | Scores     |
+| -------------- | ---------- |
+| Performance    | 83, 91, 90 |
+| Accessibility  | 100        |
+| Best Practices | 100        |
+| SEO            | 100        |
+
+Scores varied with load on the test machine, so re-run on the deployed site. Speed Index
+(about 5s) is the weakest metric, because the first-visit preloader covers the page.
+
+Still to do by hand: a keyboard-only pass and a screen-reader pass in a real browser.
+
+The v1 build is backed up at `d:\unikq-v1-backup`.
