@@ -312,20 +312,8 @@ export type BannerEntry = {
 };
 
 export const heroBanners: BannerEntry[] = [
-  {
-    id: 'pavilion',
-    files: [
-      { src: '/images/banner-pavilion-800.webp', width: 800 },
-      { src: '/images/banner-pavilion-1600.webp', width: 1600 },
-    ],
-    width: 1600,
-    height: 900,
-    alt: 'White tensile membrane pavilion around a glass hall, reflected in a pool at dusk',
-    quote: 'Light by day. A lantern by night.',
-    source: 'Supplied by client: "Twilight Butterfly Pavilion Reflection.png" (origin unverified)',
-    photographer: 'Unknown',
-    placeholder: true,
-  },
+  // First banner (shown on load, and preloaded in index.html): the plaza,
+  // at the client's request.
   {
     id: 'plaza',
     files: [
@@ -337,6 +325,20 @@ export const heroBanners: BannerEntry[] = [
     alt: 'Plaza of lit, funnel-shaped fabric canopies on white columns at dusk',
     quote: 'Shade that turns open ground into a place to stay.',
     source: 'Supplied by client: "Twilight Plaza with Glowing Canopies.png" (origin unverified)',
+    photographer: 'Unknown',
+    placeholder: true,
+  },
+  {
+    id: 'pavilion',
+    files: [
+      { src: '/images/banner-pavilion-800.webp', width: 800 },
+      { src: '/images/banner-pavilion-1600.webp', width: 1600 },
+    ],
+    width: 1600,
+    height: 900,
+    alt: 'White tensile membrane pavilion around a glass hall, reflected in a pool at dusk',
+    quote: 'Light by day. A lantern by night.',
+    source: 'Supplied by client: "Twilight Butterfly Pavilion Reflection.png" (origin unverified)',
     photographer: 'Unknown',
     placeholder: true,
   },
