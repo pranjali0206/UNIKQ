@@ -5,6 +5,7 @@ import { navItems } from '../../data/nav';
 import { ui } from '../../data/site';
 import { cn } from '../../lib/cn';
 import { EASE } from '../../lib/motion';
+import { homeLink, isHomePage } from '../../lib/route';
 import { lockScroll } from '../../lib/smoothScroll';
 import Button from '../ui/Button';
 
@@ -60,8 +61,10 @@ export default function MobileMenu({ open, active, onClose }: Props) {
                 >
                   <a
                     ref={i === 0 ? firstLinkRef : undefined}
-                    href={item.href}
-                    aria-current={active === item.id ? 'location' : undefined}
+                    href={homeLink(item.href)}
+                    aria-current={
+                      active === item.id ? (isHomePage() ? 'location' : 'page') : undefined
+                    }
                     onClick={() => onClose(false)}
                     className={cn(
                       'group font-heading flex min-h-14 items-center justify-between text-xl font-semibold',
@@ -79,7 +82,12 @@ export default function MobileMenu({ open, active, onClose }: Props) {
               ))}
             </ul>
             <div className="mt-6">
-              <Button href="#contact" arrow className="w-full" onClick={() => onClose(false)}>
+              <Button
+                href={homeLink('#contact')}
+                arrow
+                className="w-full"
+                onClick={() => onClose(false)}
+              >
                 {ui.quoteCta}
               </Button>
             </div>

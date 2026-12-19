@@ -43,7 +43,7 @@ export const fabrics: Fabric[] = [
 export const defaultFabric: FabricId = 'pvdf';
 
 export const fabricSection = {
-  eyebrow: 'Fabric guide',
+  eyebrow: 'Which fabric to choose',
   title: 'PVC, PVDF or PTFE?',
   lede: 'The fabric decides how long a structure lasts and what it costs. Choose one to compare.',
   tabsLabel: 'Choose a fabric to highlight',

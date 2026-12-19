@@ -259,7 +259,12 @@ function OpenArticle({ post, onClose }: { post: Post; onClose: (then?: () => voi
               <p className="mt-10">
                 <button
                   type="button"
-                  onClick={() => onClose(() => scrollToHash(article.related!.href))}
+                  onClick={() => {
+                    const href = article.related!.href;
+                    // Another page: just go there. Same page: close, then scroll.
+                    if (href.startsWith('/')) window.location.assign(href);
+                    else onClose(() => scrollToHash(href));
+                  }}
                   className="text-sky-deep hover:text-navy focus-visible:outline-sky-deep inline-flex min-h-11 cursor-pointer items-center gap-2 text-[16px] font-semibold underline underline-offset-4 focus-visible:outline-2"
                 >
                   {article.related.label}

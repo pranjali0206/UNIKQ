@@ -1,9 +1,13 @@
-import { images } from '../../data/images';
+import { images, textures } from '../../data/images';
 import type { ImageEntry } from '../../data/images';
 import { footer, site, ui } from '../../data/site';
 
 /** Every free-licence photo on the page, credited once (their licences require it). */
-const CREDITS = Object.values(images as Record<string, ImageEntry>).filter((img) => img.license);
+const CREDITS = [
+  ...Object.values(images as Record<string, ImageEntry>),
+  ...Object.values(textures),
+].filter((img) => img.license);
+import { homeLink } from '../../lib/route';
 import Logo from '../ui/Logo';
 import FooterMesh from './FooterMesh';
 
@@ -17,7 +21,7 @@ export default function Footer() {
       <FooterMesh />
       <div className="container-site relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] lg:py-20">
         <div>
-          <a href="#top" aria-label={ui.homeLabel} className="inline-block rounded-md">
+          <a href={homeLink('#top')} aria-label={ui.homeLabel} className="inline-block rounded-md">
             <Logo on="dark" />
           </a>
           <p className="text-on-navy-muted mt-5 max-w-[34ch]">{footer.description}</p>
@@ -30,7 +34,7 @@ export default function Footer() {
           <ul className="mt-3">
             {footer.quickLinks.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className={linkClass}>
+                <a href={homeLink(item.href)} className={linkClass}>
                   {item.label}
                 </a>
               </li>

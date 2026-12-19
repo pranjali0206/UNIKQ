@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { ui } from '../../data/site';
 import { useSectionOnScreen } from '../../hooks/useActiveSection';
 import { cn } from '../../lib/cn';
+import { homeLink } from '../../lib/route';
 
 /**
  * Fixed "Get free quote" bar below 640px, linking to the form. Hides while the
@@ -24,7 +25,7 @@ export default function MobileActionBar() {
       )}
     >
       <a
-        href="#contact"
+        href={homeLink('#contact')}
         className="rounded-pill bg-sky text-navy flex min-h-12 items-center justify-center gap-2 font-bold"
       >
         {ui.quoteCta}

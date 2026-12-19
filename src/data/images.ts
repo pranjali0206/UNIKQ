@@ -1,8 +1,7 @@
 // Image manifest. Every visual slot on the page is listed here.
 //
-// Status: the client supplied four banner images (see heroBanners). Two of them
-// also show a product (entrance canopy, outdoor umbrellas) and are used for
-// those cards. Every other slot renders its drawn fallback: a navy/sky
+// Status: the hero banners are client-supplied photos of fabric being made (see
+// heroBanners). Some product cards use client-supplied photos too. Every other slot renders its drawn fallback: a navy/sky
 // gradient panel with a white line drawing of the structure (see `art`).
 //
 // To add a photo:
@@ -22,7 +21,13 @@ export type ArtKind =
   | 'pool'
   | 'amphitheater'
   | 'retractable'
-  | 'walkway';
+  | 'walkway'
+  | 'loom'
+  | 'coating'
+  | 'rolls'
+  | 'cutting'
+  | 'welding'
+  | 'steel';
 
 export type ImageEntry = {
   file: string; // '' = not supplied yet; the drawn fallback is shown
@@ -32,7 +37,8 @@ export type ImageEntry = {
   source: string; // page URL of the photo on Unsplash or Pexels
   photographer: string;
   placeholder: boolean;
-  art: ArtKind; // drawing used while `file` is empty
+  /** Drawing used while `file` is empty; 'slot' shows a navy panel naming the slot. */
+  art: ArtKind | 'slot';
   srcSet?: string;
   /** Licence of a free-licence photo that requires credit (shown on the page). */
   license?: string;
@@ -291,13 +297,193 @@ export const images = {
     placeholder: true,
     art: 'cone',
   },
+  // /fabric sliders. No photo yet: each shows its line drawing and the
+  // "Illustrative image" chip. Unsplash/Pexels search terms are in README.md.
+  // The mill slides must never show, or be taken from, SRF's own site.
+  // Mill (a): weaving
+  millWeaving: {
+    ...empty,
+    alt: 'Weaving hall with large white fabric rolls on the looms',
+    width: 1600,
+    height: 1000,
+    art: 'loom',
+  },
+  // Mill (b): coating
+  millCoating: {
+    ...empty,
+    alt: 'Coating line running woven fabric through the coating rollers',
+    width: 1600,
+    height: 1000,
+    art: 'coating',
+  },
+  // Mill (c): finished rolls
+  millRolls: {
+    ...empty,
+    alt: 'Finished white membrane rolls stacked in a warehouse',
+    width: 1600,
+    height: 1000,
+    art: 'rolls',
+  },
+  // Workshop (a): cutting
+  workshopCutting: {
+    ...empty,
+    alt: 'Membrane panels laid out on a long cutting table',
+    width: 1600,
+    height: 1000,
+    art: 'cutting',
+  },
+  // Workshop (b): welding
+  workshopWelding: {
+    ...empty,
+    alt: 'Welding machine joining two membrane panels along a seam',
+    width: 1600,
+    height: 1000,
+    art: 'welding',
+  },
+  // Workshop (c): steel
+  workshopSteel: {
+    ...empty,
+    alt: 'Steel truss being welded in the fabrication shop',
+    width: 1600,
+    height: 1000,
+    art: 'steel',
+  },
+  // Partner block on /fabric ("Our fabric partner"). The client will supply
+  // these files: save each as public/images/<slot>.webp and set `file`, width,
+  // height, source and photographer. Until then a navy panel names the slot and
+  // an "Illustrative image" chip shows. Never take these from srf.com.
+  'partner-plant': {
+    ...empty,
+    alt: 'SRF coated fabrics plant at Gummidipoondi, seen from outside',
+    width: 1600,
+    height: 900,
+    art: 'slot',
+  },
+  'partner-weaving': {
+    ...empty,
+    alt: 'Weaving hall with rows of looms',
+    width: 1600,
+    height: 1000,
+    art: 'slot',
+  },
+  'partner-coating': {
+    ...empty,
+    alt: 'Coating line applying PVC to woven fabric',
+    width: 1600,
+    height: 1000,
+    art: 'slot',
+  },
+  'partner-lacquering': {
+    ...empty,
+    alt: 'Lacquering and printing line',
+    width: 1600,
+    height: 1000,
+    art: 'slot',
+  },
+  'product-01': {
+    ...empty,
+    alt: 'Tensile architectural membrane roof',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-02': {
+    ...empty,
+    alt: 'Large advertising inflatable',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-03': { ...empty, alt: 'Lined farm pond', width: 1200, height: 900, art: 'slot' },
+  'product-04': {
+    ...empty,
+    alt: 'Tarpaulin cover on a truck',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-05': {
+    ...empty,
+    alt: 'Static tarpaulin cover over stored goods',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-06': {
+    ...empty,
+    alt: 'Fabric awning over a terrace',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-07': {
+    ...empty,
+    alt: 'Fabric canopy on a utility vehicle',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-08': { ...empty, alt: 'Fabric hangar cover', width: 1200, height: 900, art: 'slot' },
+  'product-09': { ...empty, alt: 'Fabric ventilation duct', width: 1200, height: 900, art: 'slot' },
+  'product-10': { ...empty, alt: 'Sports pitch cover', width: 1200, height: 900, art: 'slot' },
+  'product-11': {
+    ...empty,
+    alt: 'Biogas digester membrane',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-12': {
+    ...empty,
+    alt: 'Food-grade water tank liner',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
+  'product-13': { ...empty, alt: 'Luxury event tent', width: 1200, height: 900, art: 'slot' },
+  'product-14': {
+    ...empty,
+    alt: 'Printed truck side curtain',
+    width: 1200,
+    height: 900,
+    art: 'slot',
+  },
 } satisfies Record<string, ImageEntry>;
 
 export type ImageKey = keyof typeof images;
 
-// Hero banners. Supplied by the client on 13 Dec 2026 (files in their Downloads
-// folder); origin and licence NOT verified. Two (latticeRoof, entrance) are only
-// 736px wide. See README "Hero banners" before going live.
+/**
+ * Background textures. Not page photos, so they have no slot or fallback drawing.
+ * Scans of real fabric, seamless and greyscale, coloured and blended into the
+ * navy of "What your roof is made of" (see .fabric-weave in index.css).
+ * fabricWeave: plain-weave canvas, homepage. fabricBasket: basket weave, /fabric.
+ */
+export const textures = {
+  fabricWeave: {
+    file: '/images/texture-fabric-weave.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Fabric030_4K_Color.png',
+    photographer: 'ambientCG / Lennart Demes',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  fabricBasket: {
+    file: '/images/texture-fabric-basket.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Fabric062_8K_Color.png',
+    photographer: 'ambientCG / Lennart Demes',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+} satisfies Record<
+  string,
+  Pick<ImageEntry, 'file' | 'source' | 'photographer' | 'license' | 'licenseUrl'>
+>;
+
+// Hero banners. Five photos of fabric being made, supplied by the client on
+// 19 Dec 2026, in the order the cloth is made (yarn, weaving, coating,
+// finishing, finished rolls). Origin and licence NOT verified; they look
+// AI-generated. Converted to WebP at 800 and 1600px wide (originals 1672x941).
+// The quotes speak about the fabric only: never imply UNIKQ owns the mill.
+// See README "Hero banners" before going live.
 export type BannerEntry = {
   id: string;
   files: Array<{ src: string; width: number }>; // srcset candidates, smallest first
@@ -311,67 +497,72 @@ export type BannerEntry = {
   placeholder: boolean;
 };
 
+const banner = (id: string, alt: string, quote: string): BannerEntry => ({
+  id,
+  files: [
+    { src: `/images/banner-${id}-800.webp`, width: 800 },
+    { src: `/images/banner-${id}-1600.webp`, width: 1600 },
+  ],
+  width: 1600,
+  height: 900,
+  alt,
+  quote,
+  source: 'Supplied by client, 19 Dec 2026 (origin unverified)',
+  photographer: 'Unknown',
+  placeholder: true,
+});
+
+// The first banner is shown on load and preloaded in index.html.
 export const heroBanners: BannerEntry[] = [
-  // First banner (shown on load, and preloaded in index.html): the plaza,
-  // at the client's request.
-  {
-    id: 'plaza',
-    files: [
-      { src: '/images/banner-plaza-800.webp', width: 800 },
-      { src: '/images/banner-plaza-1600.webp', width: 1600 },
-    ],
-    width: 1600,
-    height: 900,
-    alt: 'Plaza of lit, funnel-shaped fabric canopies on white columns at dusk',
-    quote: 'Shade that turns open ground into a place to stay.',
-    source: 'Supplied by client: "Twilight Plaza with Glowing Canopies.png" (origin unverified)',
-    photographer: 'Unknown',
-    placeholder: true,
-  },
-  {
-    id: 'pavilion',
-    files: [
-      { src: '/images/banner-pavilion-800.webp', width: 800 },
-      { src: '/images/banner-pavilion-1600.webp', width: 1600 },
-    ],
-    width: 1600,
-    height: 900,
-    alt: 'White tensile membrane pavilion around a glass hall, reflected in a pool at dusk',
-    quote: 'Light by day. A lantern by night.',
-    source: 'Supplied by client: "Twilight Butterfly Pavilion Reflection.png" (origin unverified)',
-    photographer: 'Unknown',
-    placeholder: true,
-  },
-  {
-    id: 'latticeRoof',
-    // 1472 is a 2x lanczos upscale with light sharpening of the 736px original.
-    files: [
-      { src: '/images/banner-lattice-roof-736.webp', width: 736 },
-      { src: '/images/banner-lattice-roof-1472.webp', width: 1472 },
-    ],
-    width: 1472,
-    height: 1290,
-    alt: 'White membrane roof with a steel spire, carried on a curved timber lattice',
-    quote: 'One continuous surface, held in shape by tension.',
-    source:
-      'Supplied by client: saved from an Alibaba product listing (origin unverified; shows a well-known museum not built by UNIKQ)',
-    photographer: 'Unknown',
-    placeholder: true,
-  },
-  {
-    id: 'entrance',
-    // 1472 is a 2x lanczos upscale with light sharpening of the 736px original.
-    files: [
-      { src: '/images/banner-entrance-736.webp', width: 736 },
-      { src: '/images/banner-entrance-1472.webp', width: 1472 },
-    ],
-    width: 1472,
-    height: 1472,
-    alt: 'White tensile canopy over a building entrance at dusk, seen from above',
-    quote: 'A wide roof on a few slim columns.',
-    source:
-      'Supplied by client: "21 Construction Types And Methods To Consider.jpg" (origin unverified)',
-    photographer: 'Unknown',
-    placeholder: true,
-  },
+  banner(
+    'yarn',
+    'Rows of white yarn cones feeding machines in a blue-lit textile mill',
+    'Every roof begins as a single thread.',
+  ),
+  banner(
+    'weaving',
+    'A weaving line, warp threads running down into wide rolls of white cloth',
+    'Woven tight, to carry tension for years.',
+  ),
+  banner(
+    'coating',
+    'White fabric leaving a coating line and winding onto a large roll',
+    'Coated to stand up to sun and rain.',
+  ),
+  banner(
+    'finishing',
+    'White fabric folding off a finishing machine onto a pallet',
+    'Finished with care, metre by metre.',
+  ),
+  banner(
+    'rolls',
+    'Pallets stacked high with rolls of white fabric in a warehouse',
+    'From the roll to your roof.',
+  ),
 ];
+
+// "What your roof is made of": a cutaway of the membrane, supplied by the
+// client on 19 Dec 2026 (origin unverified). Converted to WebP at 800 and
+// 1600px wide (original 1672x941). `layerY` is where each layer's left end
+// sits, as a % of the image height (measured from the original), outer face
+// first, so the numbered markers line up with the layers in data/fabric.ts.
+export const fabricLayersImage = {
+  files: [
+    { src: '/images/fabric-layers-800.webp', width: 800 },
+    { src: '/images/fabric-layers-1600.webp', width: 1600 },
+  ],
+  width: 1600,
+  height: 900,
+  alt: 'Cutaway of an architectural membrane: a woven polyester core with three coating layers fanned out above it and three below',
+  layerY: [20.2, 30.4, 39.6, 49.8, 60.3, 69.3, 79.4],
+  source: 'Supplied by client, 19 Dec 2026 (origin unverified)',
+} as const;
+
+// /fabric hero: the cream knit the roll unrolls as. Supplied by the client on
+// 19 Dec 2026 (origin unverified). 1200x1640 WebP.
+export const rollFabric = {
+  file: '/images/texture-roll-fabric.webp',
+  width: 1200,
+  height: 1640,
+  source: 'Supplied by client, 19 Dec 2026 (origin unverified)',
+} as const;

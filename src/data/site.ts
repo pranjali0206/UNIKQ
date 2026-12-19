@@ -22,7 +22,7 @@ export const hero = {
   secondary: { label: 'Get free quote', href: '#contact' },
   chips: ['800+ projects', '7 to 21 day installation', 'UV, water and fire resistant fabrics'],
   banners: {
-    label: 'Featured tensile structures',
+    label: 'How the fabric is made',
     slide: (n: number, total: number) => `${n} of ${total}`,
     previous: 'Previous banner',
     next: 'Next banner',

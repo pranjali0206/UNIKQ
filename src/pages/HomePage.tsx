@@ -11,7 +11,7 @@ import ScrollProgress from '../components/layout/ScrollProgress';
 import Benefits from '../components/sections/Benefits';
 import Blog from '../components/sections/Blog';
 import Contact from '../components/sections/Contact';
-import FabricGuide from '../components/sections/FabricGuide';
+import FabricPreview from '../components/sections/FabricPreview';
 import Faq from '../components/sections/Faq';
 import Hero from '../components/sections/Hero';
 import HowItWorks from '../components/sections/how-it-works/HowItWorks';
@@ -86,7 +86,7 @@ export default function HomePage() {
             <Benefits />
           </Deferred>
           <Deferred order={4}>
-            <FabricGuide />
+            <FabricPreview />
           </Deferred>
           <Deferred order={5}>
             <WhyUs />

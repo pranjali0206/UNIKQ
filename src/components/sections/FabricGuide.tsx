@@ -14,10 +14,11 @@ export default function FabricGuide() {
   const active = fabrics.find((f) => f.id === selected) ?? fabrics[0];
 
   return (
-    <Section id="fabric" labelledBy="fabric-title" tone="mist">
+    // On the /fabric page ("Which fabric to choose"). The homepage's #fabric is now the preview.
+    <Section id="compare" labelledBy="compare-title" tone="mist">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
-          id="fabric-title"
+          id="compare-title"
           eyebrow={fabricSection.eyebrow}
           title={fabricSection.title}
           lede={fabricSection.lede}

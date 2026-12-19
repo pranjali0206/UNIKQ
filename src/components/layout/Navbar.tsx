@@ -5,6 +5,7 @@ import { ui } from '../../data/site';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useScrolledPast } from '../../hooks/useScrollProgress';
 import { cn } from '../../lib/cn';
+import { homeLink, isHomePage } from '../../lib/route';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
 import MobileMenu from './MobileMenu';
@@ -18,7 +19,10 @@ const sectionIds = navItems.map((n) => n.id);
  */
 export default function Navbar() {
   const compact = useScrolledPast(12);
-  const active = useActiveSection(sectionIds);
+  const onHome = isHomePage();
+  const sectionActive = useActiveSection(sectionIds);
+  // Away from the homepage, the fabric link marks the current page.
+  const active = onHome ? sectionActive : 'fabric';
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -47,7 +51,7 @@ export default function Navbar() {
           (compact || open) && '-translate-y-[6px]',
         )}
       >
-        <a href="#top" aria-label={ui.homeLabel} className="-m-1 rounded-md p-1">
+        <a href={homeLink('#top')} aria-label={ui.homeLabel} className="-m-1 rounded-md p-1">
           <Logo />
         </a>
 
@@ -58,8 +62,8 @@ export default function Navbar() {
               return (
                 <li key={item.id}>
                   <a
-                    href={item.href}
-                    aria-current={isActive ? 'location' : undefined}
+                    href={homeLink(item.href)}
+                    aria-current={isActive ? (onHome ? 'location' : 'page') : undefined}
                     className="group text-navy relative inline-flex min-h-11 items-center text-[15px] font-semibold"
                   >
                     {item.label}
@@ -80,7 +84,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:block">
-            <Button href="#contact" size="sm">
+            <Button href={homeLink('#contact')} size="sm">
               {ui.quoteCta}
             </Button>
           </span>

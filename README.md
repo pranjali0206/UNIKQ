@@ -34,9 +34,12 @@ src/data/          All copy and facts. Edit text here, never in components.
   products.ts      The eight products: name, link slug, image key, short article
   benefits.ts      The six benefits (number, title, text) and the photo in each wheel blade
   process.ts       The five process steps
-  fabrics.ts       Fabric guide table and callouts
+  fabrics.ts       Fabric guide table and callouts (now on /fabric)
+  fabric.ts        The fabric feature: seven layers, facts, specs, credits, /fabric copy
   images.ts        Every image slot, plus the hero banners and their quotes
-src/components/    layout/, sections/, ui/ (sections/ProductTile.tsx is one collage tile)
+src/components/    layout/, sections/, ui/ (sections/ProductTile.tsx is one collage tile),
+                   fabric/ (FabricLayers and parts shared by both pages), fabric-page/ (/fabric sections)
+src/pages/         HomePage.tsx and FabricPage.tsx (fabric.html loads src/fabric-main.tsx)
 src/three/         The 3D tensile canopy (cloth simulation, textures, scene)
 src/hooks/         useBannerCarousel, useActiveSection, useCountUp, useTilt, useMediaQuery, …
 src/lib/           motion tokens, validation, submitEnquiry, smooth scroll, deferred mounting
@@ -45,27 +48,21 @@ src/index.css      Design tokens (colours, fonts, radii, shadows) and global CSS
 
 ## Hero banners
 
-The hero shows the four banner images the client supplied, full-bleed and crossfading every
-6.5 seconds. Each has a short quote, set as plain text in the top-right corner (at the
-bottom on phones), which writes itself in word by word. The only remaining control is a
-pause button: anything that moves on its own must be stoppable (WCAG 2.2.2). Autoplay also
-pauses on hover and focus, stops while the hero is off screen, and is off for visitors who
-prefer reduced motion.
+The hero shows five photos of fabric being made, supplied by the client on 19 Dec 2026, in
+the order the cloth is made: yarn, weaving, coating, finishing, finished rolls. They are
+full-bleed and crossfade every 6.5 seconds. Each has a short quote about the fabric, set as
+plain text in the top-right corner (at the bottom on phones), which writes itself in word by
+word. The only remaining control is a pause button: anything that moves on its own must be
+stoppable (WCAG 2.2.2). Autoplay also pauses on hover and focus, stops while the hero is off
+screen, and is off for visitors who prefer reduced motion.
 
-Edit the images, alt text and quotes in `heroBanners` in `src/data/images.ts`.
+Edit the images, alt text and quotes in `heroBanners` in `src/data/images.ts`. Files are
+`public/images/banner-<id>-800.webp` and `-1600.webp` (originals 1672x941). The first one
+(`banner-yarn`) is preloaded in `index.html`; change that link if the order changes.
 
-**Check before going live. These images are not cleared for use:**
-
-| Banner       | Concern                                                                                                                                                                                              |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pavilion     | Looks AI-generated. A watermarked copy ("豆包AI生成") with a phone number is in the same Downloads folder. Check the generator's licence for commercial use.                                         |
-| Plaza        | Looks AI-generated. Same check.                                                                                                                                                                      |
-| Lattice roof | This is the Centre Pompidou-Metz, a famous museum that UNIKQ did not build. It was saved from an Alibaba listing, and its rights are unknown. On UNIKQ's site it implies authorship. **Replace it.** |
-| Entrance     | A 736px save of unknown origin. Rights are unverified.                                                                                                                                               |
-
-The lattice-roof and entrance originals are only 736px wide. To keep them from looking soft
-on wide screens, `public/images/*-1472.webp` are 2x Lanczos upscales with light sharpening.
-They are still not true high-resolution images; replace them with originals of 1600px or more.
+**Check before going live:** the photos look AI-generated and their origin is not recorded.
+Confirm the client may use them commercially. The quotes speak about the fabric only: they
+must never suggest that UNIKQ owns or runs the mill shown.
 
 ## Client-supplied photos (not cleared)
 
@@ -167,6 +164,121 @@ image no longer name a city or region.
 To add UNIKQ's own details later, put them in `site` in `src/data/site.ts` and bring the
 buttons back where needed.
 
+## The fabric feature (homepage preview and /fabric)
+
+- All copy, the seven layers, the three facts, the spec rows and both credits are in
+  `src/data/fabric.ts`. No number is invented: every spec value and test standard is `null`
+  and shows "From datasheet" until it is filled in from the maker's datasheet. When the fire
+  or tensile row gets a value, it also appears under the Flame or Pull demo card.
+- The illustrations (the hero roll, the four demos, the three shaping drawings) are drawn
+  fresh in SVG. In the hero, the sheet the roll lays down is the client's cream knit photo
+  (`public/images/texture-roll-fabric.webp`, supplied 19 Dec 2026, origin unverified), tiled
+  at half size with mirrored tiles so no seam shows; it is uncovered with a clip that keeps
+  pace with the roll, so the knit never stretches. Nothing is taken from the maker's site or brochure.
+- **/fabric order, below the hero (unchanged):** What your roof is made of (the homepage
+  section, larger, no button) → Where the fabric is made (mill slider + navy band) → What the
+  membrane offers (six features) → Where your roof takes shape (workshop slider + cyan band)
+  → What it can take → Which fabric to choose → Specifications → How we shape it → closing.
+- **Mill band:** the facts are as published by SRF for its Gummidipoondi plant, kept in
+  `mill` in `src/data/fabric.ts` with the note "Facility details as published by SRF…".
+  Nothing on the page says or implies that UNIKQ owns or runs the plant; keep it that way.
+- **Workshop band:** the figures are in `src/data/workshop.ts` and are all `null`. A null
+  tile is hidden, and the row is hidden while all five are null, so the band shows only
+  its heading and paragraph until real figures are supplied. Never fill in a guess.
+- **Sliders** (`fabric-page/PhotoSlider.tsx`): 4:5 on phones, 16:10 from 640px (capped at
+  88% of the screen height). Cross-fade with a slow 1.05 → 1 zoom, auto-advance every 5 s
+  while in view, held while hovered or touched, a pause button in the dots pill, swipe, and
+  the arrow, Home and End keys on any control. Slides after the first are mounted only
+  when they are next. Reduced motion: first slide, paused, no zoom.
+- **Background texture** of "What your roof is made of": `public/images/texture-fabric-weave.webp`,
+  a scan of real plain-weave canvas (ambientCG, CC0, listed under footer photo credits),
+  blended into the navy with `soft-light` (`.fabric-weave` in `index.css`).
+- `/fabric` is a second HTML page (`fabric.html`), not a client-side route, so the homepage
+  never downloads it. Cloudflare static assets serve `/fabric` from `fabric.html` with no
+  extra setup, and so does `npm run dev` / `npm run preview`.
+- Links: on the homepage the nav uses `#section`; on /fabric it uses `/#section`
+  (`src/lib/route.ts`). "Fabric guide" goes to `/#fabric`, the preview button to `/fabric`.
+- "What your roof is made of" shows the membrane cutaway photo the client supplied on
+  19 Dec 2026 (`public/images/fabric-layers-800.webp` / `-1600.webp`, origin unverified),
+  with a numbered marker on each of its seven layers (a row of buttons under it on phones).
+  The marker positions are `layerY` in `fabricLayersImage` in `src/data/images.ts`;
+  re-measure them if the image is replaced.
+- Homepage preview: the photo settles in as the section scrolls in. If nobody picks a layer it steps
+  01 to 07 every 3 seconds (starting after 04, the default); it stops on the first pick, and a
+  Pause button stops it too (needed for WCAG 2.2.2). Under reduced motion it starts paused.
+- **Canonical URL and sitemap.** The domain is not known yet, so each page gets a root-relative
+  canonical link. Build with the live address to make them absolute and to write
+  `dist/sitemap.xml` (listing / and /fabric):
+
+  ```
+  SITE_URL=https://www.your-domain.com npm run build
+  ```
+
+  Without SITE_URL no sitemap is written, because a sitemap must hold absolute URLs. Add
+  `Sitemap: https://www.your-domain.com/sitemap.xml` to `public/robots.txt` at the same time.
+
+- **Placeholders:** every spec value and test standard; all five workshop figures; the
+  optional workshop photo for each shaping step (`image: null` in `fabricPage.shape.steps`);
+  and all six slider images (below).
+
+### "Our fabric partner" block (SRF)
+
+Sits right after "What your roof is made of" (`fabric-page/PartnerBlock.tsx`,
+`PartnerProducts.tsx`; copy in `src/data/partner.ts`). Header band (the block's only H2),
+then three parts with an H3 each: SRF's product range (vertical tabs on desktop, accordion on
+phones), manufacturing footprint, and textile / coating / lacquering (slider + navy band),
+then a cyan hand-over strip whose button scrolls to "How we shape it".
+
+- Facts are as published by SRF and supplied by the client; the wording is new. The block
+  credits SRF throughout and never says UNIKQ owns the plant or sells these products.
+- SRF is shown only as the maker of the fabric. Keep fabrication, installation and any other
+  downstream work out of its copy: that part of the story belongs to UNIKQ.
+- Every image is a slot in `src/data/images.ts` with `art: 'slot'`: until its file is set,
+  it shows a navy panel naming the slot plus the "Illustrative image" chip. Never use images
+  from srf.com unless SRF has given written permission. To add one, save it under the file
+  name below, then set `file`, `width`, `height`, `source` and `photographer` for the slot
+  (keep `placeholder: true` to keep the chip).
+
+| Slot                 | File to supply                          | Where                         | Shows                                      |
+| -------------------- | --------------------------------------- | ----------------------------- | ------------------------------------------ |
+| `partner-plant`      | `public/images/partner-plant.webp`      | Manufacturing footprint, 16:9 | Plant exterior or aerial view              |
+| `partner-weaving`    | `public/images/partner-weaving.webp`    | Textile slider, slide 1       | Weaving hall                               |
+| `partner-coating`    | `public/images/partner-coating.webp`    | Textile slider, slide 2       | Coating line                               |
+| `partner-lacquering` | `public/images/partner-lacquering.webp` | Textile slider, slide 3       | Lacquering / printing line                 |
+| `product-01`         | `public/images/product-01.webp`         | Product range panel, 4:3      | Tensile Architectural Membranes (DURATENS) |
+| `product-02`         | `public/images/product-02.webp`         | Product range panel, 4:3      | Inflatables                                |
+| `product-03`         | `public/images/product-03.webp`         | Product range panel, 4:3      | Pond Liners / Biofloc / Oil Boom Barriers  |
+| `product-04`         | `public/images/product-04.webp`         | Product range panel, 4:3      | Dynamic Tarpaulins                         |
+| `product-05`         | `public/images/product-05.webp`         | Product range panel, 4:3      | Static Covers (DURASHIELD TARPS)           |
+| `product-06`         | `public/images/product-06.webp`         | Product range panel, 4:3      | Awnings (FABAWN)                           |
+| `product-07`         | `public/images/product-07.webp`         | Product range panel, 4:3      | Auto Canopy (TUFTOP)                       |
+| `product-08`         | `public/images/product-08.webp`         | Product range panel, 4:3      | Hangar Cover                               |
+| `product-09`         | `public/images/product-09.webp`         | Product range panel, 4:3      | Ducting Fabrics                            |
+| `product-10`         | `public/images/product-10.webp`         | Product range panel, 4:3      | Sports Goods                               |
+| `product-11`         | `public/images/product-11.webp`         | Product range panel, 4:3      | Biogas Membranes                           |
+| `product-12`         | `public/images/product-12.webp`         | Product range panel, 4:3      | Tank Liners (Food Grade)                   |
+| `product-13`         | `public/images/product-13.webp`         | Product range panel, 4:3      | Luxury Tent & Pagodas                      |
+| `product-14`         | `public/images/product-14.webp`         | Product range panel, 4:3      | Truck Side Curtains                        |
+
+### Slider images still to supply
+
+No photo could be downloaded while building, so each slide shows a line drawing on a navy
+panel with an "Illustrative image" chip. To add a photo: download it from Unsplash or Pexels
+(never from SRF's or any other company's website, never hotlinked), save it as WebP (max
+1920px wide) in `public/images`, and fill in `file`, `width`, `height`, `source` and
+`photographer` for its slot in `src/data/images.ts`. Keep `placeholder: true` for stock
+photos (the chip stays); set it to `false` for UNIKQ's own photos (the chip goes). The
+workshop slides should become UNIKQ's own photos.
+
+| Slot              | Shows                                     | Search terms                                                             |
+| ----------------- | ----------------------------------------- | ------------------------------------------------------------------------ |
+| `millWeaving`     | Weaving hall, white fabric rolls on looms | industrial weaving loom, textile mill looms, fabric roll loom            |
+| `millCoating`     | Coating line                              | textile coating machine, fabric coating line, industrial textile rollers |
+| `millRolls`       | Finished white rolls in a warehouse       | white fabric rolls warehouse, textile rolls stack, fabric bolts factory  |
+| `workshopCutting` | Cutting table                             | fabric cutting table, textile cutting factory, industrial cutting table  |
+| `workshopWelding` | Membrane welding                          | PVC fabric welding, tarpaulin welding machine, high frequency welding    |
+| `workshopSteel`   | Steel fabrication                         | steel fabrication welding, welder steel beam, metal workshop sparks      |
+
 ## Decisions I made where the brief was silent
 
 **Hero**
@@ -231,9 +343,9 @@ buttons back where needed.
   guide, benefits, how it works, the install time). The fabric article shows the same
   comparison table as the Fabric guide. Reading time is worked out from the word count.
 - Each article ends with "Get free quote", which closes it and scrolls to the form, and a
-  link to the related home-page section.
+  link to the related section (the fabric article links to /fabric#compare).
 
-**Fabric guide**
+**Fabric guide** (moved to /fabric, section "Which fabric to choose", id `compare`)
 
 - On phones the table scrolls sideways. Choosing PVC, PVDF or PTFE slides it so that
   fabric's column sits beside the property names, which stay pinned on the left.

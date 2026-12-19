@@ -9,8 +9,8 @@ type Props = {
   title: string;
   lede?: string;
   align?: 'left' | 'center';
-  /** 'dark' when the heading sits on a navy band. */
-  tone?: 'light' | 'dark';
+  /** 'dark' on a navy band; 'sky' on a cyan band (all navy text). */
+  tone?: 'light' | 'dark' | 'sky';
   className?: string;
   /** Decoration rendered right under the title (e.g. a pencil underline). */
   titleMark?: ReactNode;
@@ -28,6 +28,7 @@ export default function SectionHeading({
   titleMark,
 }: Props) {
   const dark = tone === 'dark';
+  const sky = tone === 'sky';
   return (
     <div className={cn('max-w-[640px]', align === 'center' && 'mx-auto text-center', className)}>
       {eyebrow && (
@@ -36,12 +37,15 @@ export default function SectionHeading({
             className={cn(
               'text-eyebrow flex items-center gap-3',
               align === 'center' && 'justify-center',
-              dark ? 'text-sky' : 'text-sky-deep',
+              dark ? 'text-sky' : sky ? 'text-navy' : 'text-sky-deep',
             )}
           >
             <span
               aria-hidden="true"
-              className={cn('h-0.5 w-6 rounded-full', dark ? 'bg-sky' : 'bg-sky-deep')}
+              className={cn(
+                'h-0.5 w-6 rounded-full',
+                dark ? 'bg-sky' : sky ? 'bg-navy' : 'bg-sky-deep',
+              )}
             />
             {eyebrow}
           </p>
@@ -56,7 +60,14 @@ export default function SectionHeading({
       {titleMark}
       {lede && (
         <Reveal delay={0.15}>
-          <p className={cn('text-lede mt-4', dark ? 'text-on-navy-muted' : 'text-muted')}>{lede}</p>
+          <p
+            className={cn(
+              'text-lede mt-4',
+              dark ? 'text-on-navy-muted' : sky ? 'text-navy' : 'text-muted',
+            )}
+          >
+            {lede}
+          </p>
         </Reveal>
       )}
     </div>

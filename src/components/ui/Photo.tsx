@@ -12,6 +12,8 @@ type Props = {
   sizes?: string;
   /** Set when the surrounding link already names the image. */
   decorative?: boolean;
+  /** Text of a corner chip shown while the slot holds a placeholder (stock photo or drawing). */
+  placeholderChip?: string;
 };
 
 /**
@@ -25,6 +27,7 @@ export default function Photo({
   priority,
   sizes,
   decorative,
+  placeholderChip,
 }: Props) {
   const entry = images[image];
   const alt = decorative ? '' : entry.alt;
@@ -50,8 +53,23 @@ export default function Photo({
           aria-hidden={decorative ? true : undefined}
           className={cn('absolute inset-0', mediaClassName)}
         >
-          <CanopyArt kind={entry.art} className="h-full w-full" />
+          {entry.art === 'slot' ? (
+            // Image slot waiting for its file: a plain navy panel naming the slot.
+            <div className="bg-navy-2 text-on-navy-muted bg-blueprint grid h-full w-full place-items-center p-4 text-center">
+              <span className="font-mono text-[13px] tracking-wide">
+                {image}
+                <span className="text-paper/60 mt-1 block text-[11px]">image slot</span>
+              </span>
+            </div>
+          ) : (
+            <CanopyArt kind={entry.art} className="h-full w-full" />
+          )}
         </div>
+      )}
+      {placeholderChip && entry.placeholder && (
+        <span className="bg-navy/75 text-paper absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[12px] font-semibold backdrop-blur-sm sm:bottom-4 sm:left-4">
+          {placeholderChip}
+        </span>
       )}
     </div>
   );

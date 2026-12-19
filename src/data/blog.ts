@@ -23,7 +23,7 @@ export type Article = {
   sections: ArticleSection[];
   /** Show the fabric comparison table (from data/fabrics.ts) after this section. */
   fabricTableAfter?: number;
-  /** In-page link to a related section of the home page. */
+  /** Link to a related section: "#id" on the homepage, or "/fabric#id". */
   related?: { label: string; href: string };
 };
 
@@ -66,7 +66,7 @@ export const articles: Record<string, Article> = {
       },
     ],
     fabricTableAfter: 0,
-    related: { label: 'Compare the fabrics side by side', href: '#fabric' },
+    related: { label: 'Compare the fabrics side by side', href: '/fabric#compare' },
   },
 
   'tensile-structures-sustainable-architecture': {
