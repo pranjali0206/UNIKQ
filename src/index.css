@@ -538,15 +538,6 @@
   }
 }
 
-/* 7-21 dots: the line fills left to right, each dot lights as it arrives. */
-.why-dots-fill {
-  transform-origin: left center;
-  box-shadow: 0 0 8px rgb(0 204 255 / 0.8);
-}
-.why-dot-on {
-  box-shadow: 0 0 10px rgb(0 204 255 / 0.9);
-}
-
 /* Entrance states: hidden only when motion is welcome, so reduced motion
    shows everything drawn and lit. */
 @media (prefers-reduced-motion: no-preference) {
@@ -569,19 +560,6 @@
   }
   .why-tile.is-live .why-chart-area {
     animation: why-fade 900ms ease-out 1.2s forwards;
-  }
-  .why-dots-fill {
-    transform: scaleX(0);
-  }
-  .why-dot-on {
-    opacity: 0;
-  }
-  .why-tile.is-live .why-dots-fill {
-    animation: why-fill 1.8s linear 0.2s forwards;
-  }
-  .why-tile.is-live .why-dot-on {
-    animation: why-fade 300ms ease-out forwards;
-    animation-delay: calc(0.2s + var(--i, 0) * 0.45s);
   }
 
   /* Button: a light sheen sweeps across every 5 seconds. */
@@ -608,11 +586,6 @@
 @keyframes why-fade {
   to {
     opacity: 1;
-  }
-}
-@keyframes why-fill {
-  to {
-    transform: scaleX(1);
   }
 }
 @keyframes why-sheen {

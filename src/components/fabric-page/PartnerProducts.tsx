@@ -13,7 +13,7 @@ import { Reveal } from '../ui/Reveal';
 const products: PartnerProduct[] = portfolio.products;
 
 /**
- * SRF's 14 product lines. Desktop: a vertical tab list on the left and, on the
+ * SRF's product lines (three are shown). Desktop: a vertical tab list on the left and, on the
  * right, a 4:3 image and the description of the selected line, cross-fading
  * (with a slight zoom) on change. Phones: an accordion, one line open at a time.
  * The first line (the membrane UNIKQ uses) is selected by default.

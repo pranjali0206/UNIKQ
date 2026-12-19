@@ -3,7 +3,7 @@
 // `blog.posts` in site.ts; this file adds the article body, keyed by slug.
 //
 // Facts here come only from elsewhere in src/data (fabric guide, benefits,
-// how it works, the 7 to 21 day install time). No figures, certifications or
+// how it works). No figures, certifications or
 // project names are added: keep it that way when editing.
 
 import { fabrics } from './fabrics';
@@ -92,9 +92,9 @@ export const articles: Record<string, Article> = {
         ],
       },
       {
-        heading: 'Quick to build, light on the site',
+        heading: 'Made in the workshop, light on the site',
         paragraphs: [
-          'The steel and fabric are made in the workshop and assembled on site. Installation takes 7 to 21 days after design approval, so there is less noise, dust and disruption than with a long building job.',
+          'The steel and fabric are made in the workshop rather than built up on site, so there is less noise, dust and disruption than with a long building job.',
         ],
       },
       {
@@ -120,7 +120,7 @@ export const articles: Record<string, Article> = {
       {
         heading: 'Tension, not bending',
         paragraphs: [
-          'A membrane can only be pulled; it cannot be pushed or bent. So it is pre-stressed: stretched tight during installation, so it holds its shape and does not flap in the wind.',
+          'A membrane can only be pulled; it cannot be pushed or bent. So it is pre-stressed: held under constant tension, so it keeps its shape and does not flap in the wind.',
         ],
       },
       {

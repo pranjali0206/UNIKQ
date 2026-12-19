@@ -15,7 +15,7 @@ function structuredData(): Plugin {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: `${site.brand} ${site.descriptor}`,
-    description: `Design, fabrication and installation of tensile fabric structures: ${products
+    description: `Design and fabrication of tensile fabric structures: ${products
       .map((p) => p.name.toLowerCase())
       .join(', ')}.`,
     image: '/og-image.png',

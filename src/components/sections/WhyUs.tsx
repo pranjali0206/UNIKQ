@@ -1,5 +1,5 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { KeyRound, Layers, ReceiptText, Ruler } from 'lucide-react';
+import { Factory, Layers, ReceiptText, Ruler, UsersRound } from 'lucide-react';
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode, RefObject } from 'react';
 import { processSteps } from '../../data/process';
@@ -18,7 +18,8 @@ type Tile = (typeof copy.tiles)[number];
 const icons: Record<string, ReactNode> = {
   layers: <Layers className="size-6" strokeWidth={1.75} />,
   receipt: <ReceiptText className="size-6" strokeWidth={1.75} />,
-  key: <KeyRound className="size-6" strokeWidth={1.75} />,
+  factory: <Factory className="size-6" strokeWidth={1.75} />,
+  team: <UsersRound className="size-6" strokeWidth={1.75} />,
   ruler: <Ruler className="size-6" strokeWidth={1.75} />,
 };
 
@@ -185,10 +186,7 @@ function Lede({ go }: { go: boolean }) {
 
 function StatValue({ tile, active }: { tile: Extract<Tile, { kind: 'stat' }>; active: boolean }) {
   const p = useCountUp(active, 1600);
-  const shown =
-    'to' in tile
-      ? `${Math.round(tile.from * p)}-${Math.round(tile.to * p)}`
-      : `${Math.round(tile.from * p)}${tile.suffix}`;
+  const shown = `${Math.round(tile.from * p)}${tile.suffix}`;
   return (
     <>
       <span aria-hidden="true">{shown}</span>
@@ -233,27 +231,6 @@ function RisingChart() {
   );
 }
 
-/** 7-21 tile: five dots, one per process step, lit left to right. Decorative. */
-function StepDots() {
-  return (
-    <div aria-hidden="true" className="why-dots relative mt-auto h-3 pt-6">
-      <span className="bg-sky/25 absolute top-[29px] right-[5px] left-[5px] h-px" />
-      <span className="why-dots-fill bg-sky absolute top-[29px] right-[5px] left-[5px] h-px" />
-      <span className="relative flex justify-between">
-        {processSteps.map((s, i) => (
-          <span
-            key={s.title}
-            className="border-sky/45 bg-navy relative size-2.5 rounded-full border"
-            style={{ '--i': i } as CSSProperties}
-          >
-            <span className="why-dot-on bg-sky absolute -inset-px rounded-full" />
-          </span>
-        ))}
-      </span>
-    </div>
-  );
-}
-
 function TileCard({
   tile,
   index,
@@ -283,7 +260,7 @@ function TileCard({
       <span aria-hidden="true" className="why-ring" />
       <span aria-hidden="true" className="why-clip">
         <span ref={spot} className="why-spot" />
-        {tile.kind === 'stat' && !('to' in tile) && <RisingChart />}
+        {tile.kind === 'stat' && <RisingChart />}
       </span>
 
       {tile.kind === 'stat' ? (
@@ -298,7 +275,6 @@ function TileCard({
           <p className="text-sky mt-2.5 text-xs font-bold tracking-[0.2em] uppercase">
             {tile.label}
           </p>
-          {'to' in tile && <StepDots />}
         </div>
       ) : (
         <div className="relative">

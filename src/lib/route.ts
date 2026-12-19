@@ -13,3 +13,8 @@ export function homeLink(hash: `#${string}`): string {
   if (isHomePage()) return hash;
   return hash === '#top' ? '/' : `/${hash}`;
 }
+
+/** A nav link: hashes go through homeLink, page paths are used as they are. */
+export function navLink(href: `#${string}` | `/${string}`): string {
+  return href.startsWith('#') ? homeLink(href as `#${string}`) : href;
+}

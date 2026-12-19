@@ -10,14 +10,14 @@ import type { ImageKey } from './images';
 export const workshop = {
   eyebrow: 'Our workshop',
   title: 'Where your roof takes shape',
-  body: 'In Indore, our team turns the roll into a roof: patterning, cutting, welding the membrane, fabricating the steel and tensioning it on site.',
+  body: 'In Indore, our team turns the roll into a finished structure: patterning, cutting and welding the membrane, and fabricating the steel that carries it.',
   sliderLabel: 'Inside the UNIKQ workshop',
   slides: ['workshopCutting', 'workshopWelding', 'workshopSteel'] as ImageKey[],
   stats: [
     { value: null, label: 'floor area' },
     { value: null, label: 'machines' },
     { value: null, label: 'monthly capacity' },
-    { value: null, label: 'crew size' },
+    { value: null, label: 'team size' },
     { value: null, label: 'largest structure built' },
   ] as Stat[],
 };

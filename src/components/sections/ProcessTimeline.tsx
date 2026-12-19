@@ -4,7 +4,7 @@ import type { ProcessStep } from '../../data/process';
 import { cn } from '../../lib/cn';
 
 /**
- * Five steps. A sky line draws along the track as the section scrolls and each
+ * Four steps. A sky line draws along the track as the section scrolls and each
  * numbered circle lights up as the line reaches it. Horizontal from 1024px,
  * vertical below. Under reduced motion the line is full and every step is lit.
  * Coloured for the navy Why us band, its only user.
@@ -30,7 +30,7 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
       {/* Horizontal track: from first to last circle centre (10% to 90%). */}
       <div
         aria-hidden="true"
-        className="bg-paper/15 absolute top-[21px] right-[10%] left-[10%] hidden h-0.5 rounded-full lg:block"
+        className="bg-paper/15 absolute top-[21px] right-[12.5%] left-[12.5%] hidden h-0.5 rounded-full lg:block"
       >
         <motion.div className="bg-sky h-full origin-left rounded-full" style={{ scaleX: line }} />
       </div>
@@ -42,7 +42,7 @@ export default function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
         <motion.div className="bg-sky h-full origin-top rounded-full" style={{ scaleY: line }} />
       </div>
 
-      <ol className="relative grid lg:grid-cols-5 lg:gap-6">
+      <ol className="relative grid lg:grid-cols-4 lg:gap-6">
         {steps.map((step, i) => {
           const on = i < lit;
           return (

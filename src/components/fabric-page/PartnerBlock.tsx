@@ -1,4 +1,3 @@
-import { MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { sliderUi } from '../../data/fabric';
 import { footprint, handover, partnerHeader, textile } from '../../data/partner';
@@ -64,11 +63,6 @@ function Footprint() {
             </h3>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="text-navy mt-4 flex items-center gap-2 font-semibold">
-              <MapPin aria-hidden="true" className="text-sky-deep size-5" strokeWidth={2} />
-              <span className="sr-only">{footprint.locationLabel}: </span>
-              {footprint.location}
-            </p>
             <p className="text-lede text-muted mt-4">{footprint.body}</p>
           </Reveal>
         </div>

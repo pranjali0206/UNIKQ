@@ -5,12 +5,13 @@ import { ui } from '../../data/site';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useScrolledPast } from '../../hooks/useScrollProgress';
 import { cn } from '../../lib/cn';
-import { homeLink, isHomePage } from '../../lib/route';
+import { homeLink, isHomePage, navLink } from '../../lib/route';
 import Button from '../ui/Button';
 import Logo from '../ui/Logo';
 import MobileMenu from './MobileMenu';
 
-const sectionIds = navItems.map((n) => n.id);
+// Only in-page links take part in the scroll spy; the Fabric link opens /fabric.
+const sectionIds = navItems.filter((n) => n.href.startsWith('#')).map((n) => n.id);
 
 /**
  * Fixed bar, white at 92% with blur. After 12px of scroll it compacts from 72px
@@ -62,7 +63,7 @@ export default function Navbar() {
               return (
                 <li key={item.id}>
                   <a
-                    href={homeLink(item.href)}
+                    href={navLink(item.href)}
                     aria-current={isActive ? (onHome ? 'location' : 'page') : undefined}
                     className="group text-navy relative inline-flex min-h-11 items-center text-[15px] font-semibold"
                   >

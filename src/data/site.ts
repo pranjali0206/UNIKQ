@@ -9,7 +9,6 @@ export const site = {
   // request, 13 Dec 2026): the details supplied earlier belonged to another
   // business. Enquiries come only through the quote form.
   projectCount: '800+',
-  installWindow: '7 to 21 days after design approval',
   fabricProperties: 'UV-, water- and fire-resistant fabrics',
 } as const;
 
@@ -17,10 +16,10 @@ export const hero = {
   eyebrow: 'Tensile membrane structures',
   titleLead: 'Fabric architecture, engineered ',
   titleAccent: 'to last.',
-  body: 'Car parking sheds, entrance canopies, pool covers and amphitheater roofs. Designed, fabricated and installed by one team, from the first sketch to handover.',
+  body: 'Car parking sheds, entrance canopies, pool covers and amphitheater roofs. Designed and made by one team, from the first sketch to the finished structure.',
   primary: { label: 'Explore products', href: '#products' },
   secondary: { label: 'Get free quote', href: '#contact' },
-  chips: ['800+ projects', '7 to 21 day installation', 'UV, water and fire resistant fabrics'],
+  chips: ['800+ projects', 'Designed and made in-house', 'UV, water and fire resistant fabrics'],
   banners: {
     label: 'How the fabric is made',
     slide: (n: number, total: number) => `${n} of ${total}`,
@@ -89,7 +88,7 @@ export const benefits = {
 
 export const whyUs = {
   title: 'Why choose UNIKQ?',
-  body: 'One team takes your structure from the first site visit to handover: design, steel, membrane and installation, with clear pricing at every step.',
+  body: 'One team takes your structure from the first site visit to the finished product: design, steel and membrane, all made in-house, with clear pricing at every step.',
   /** Word in the title set in a sky gradient with a hand-drawn underline. */
   titleHighlight: 'UNIKQ',
   /** Phrases in the body set in white with a thin sky underline. */
@@ -103,7 +102,12 @@ export const whyUs = {
       title: 'Premium materials',
       body: 'PVC, PVDF and PTFE membranes on engineered steel.',
     },
-    { kind: 'stat', from: 7, to: 21, label: 'Days to install', display: '7-21' },
+    {
+      kind: 'feature',
+      icon: 'factory',
+      title: 'Made in-house',
+      body: 'Steel and membrane made in our own workshop.',
+    },
     {
       kind: 'feature',
       icon: 'receipt',
@@ -112,9 +116,9 @@ export const whyUs = {
     },
     {
       kind: 'feature',
-      icon: 'key',
-      title: 'Turnkey delivery',
-      body: 'Design, fabrication and installation by one team.',
+      icon: 'team',
+      title: 'One team',
+      body: 'Design and fabrication, from the first drawing to the finished structure.',
     },
     {
       kind: 'feature',
@@ -123,28 +127,37 @@ export const whyUs = {
       body: 'Every structure is drawn for its site.',
     },
   ],
-  processTitle: 'From site visit to handover',
+  processTitle: 'From site visit to finished structure',
 } as const;
 
 export const faq = {
   eyebrow: 'FAQs',
   title: 'Got questions? We have answers.',
+  // UNIKQ makes its structures and sells them; the fabric comes from SRF.
   items: [
     {
-      q: 'What types of tensile structures do you offer?',
-      a: 'Car parking sheds, entrance canopies, pergolas, outdoor umbrellas, swimming pool covers, amphitheater roofs, retractable canopies, walkway covers and custom fabric installations.',
+      q: 'What products do you make?',
+      a: 'Car parking sheds, entrance canopies, pergolas, outdoor umbrellas, swimming pool covers, amphitheater roofs, retractable canopies, walkway covers and custom fabric structures.',
     },
     {
-      q: 'Are your structures weather-resistant and durable?',
-      a: 'Yes. We use UV-, water- and fire-resistant architectural fabrics on engineered steel.',
+      q: 'Do you make the structures yourselves?',
+      a: 'Yes. We design and make every structure in our own workshop: the steel frame is fabricated, and the membrane is patterned, cut and welded to fit it.',
+    },
+    {
+      q: 'How do I buy a structure?',
+      a: 'Send us the structure type and a rough area through the quote form. We reply with a concept and a price range, and once you approve the design, we make it for your site.',
     },
     {
       q: 'Can I get a custom design for my space?',
       a: 'Yes. Every structure is designed for its site, from the shape to the fabric and colour.',
     },
     {
-      q: 'How long does installation typically take?',
-      a: 'Usually 7 to 21 days after the design is approved, depending on size.',
+      q: 'What fabric do you use?',
+      a: 'SRF Duratens, a PVC membrane finished with a PVDF lacquer. SRF makes the fabric; we shape it into your structure.',
+    },
+    {
+      q: 'Are your structures weather-resistant and durable?',
+      a: 'Yes. We use UV-, water- and fire-resistant architectural fabrics on engineered steel.',
     },
   ],
 } as const;
@@ -208,7 +221,7 @@ export const quoteForm = {
 } as const;
 
 export const footer = {
-  description: 'Tensile membrane structures, designed, fabricated and installed by one team.',
+  description: 'Tensile membrane structures, designed and made by one team.',
   quickLinksTitle: 'Quick links',
   quickLinks: [
     { label: 'Home', href: '#top' },
@@ -218,7 +231,7 @@ export const footer = {
     { label: 'Contact', href: '#contact' },
   ],
   servicesTitle: 'Services',
-  services: ['Design', 'Fabrication', 'Installation', 'Maintenance'],
+  services: ['Design', 'Steel fabrication', 'Membrane fabrication'],
   rights: 'All rights reserved.',
   /** Collapsed list in the footer. CC BY and CC BY-SA photos must be credited. */
   photoCredits: 'Photo credits',

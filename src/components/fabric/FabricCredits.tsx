@@ -1,7 +1,7 @@
 import { credit, fabricUi } from '../../data/fabric';
 import { cn } from '../../lib/cn';
 
-/** Two chips: who makes the fabric, who shapes and installs it. */
+/** Two chips: who makes the fabric, who shapes it into structures. */
 export default function FabricCredits({ onNavy = false }: { onNavy?: boolean }) {
   const chips = [
     { label: fabricUi.madeByLabel, value: credit.madeBy },

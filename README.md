@@ -179,7 +179,7 @@ buttons back where needed.
   section, larger, no button) → Where the fabric is made (mill slider + navy band) → What the
   membrane offers (six features) → Where your roof takes shape (workshop slider + cyan band)
   → What it can take → Which fabric to choose → Specifications → How we shape it → closing.
-- **Mill band:** the facts are as published by SRF for its Gummidipoondi plant, kept in
+- **Mill band:** the facts are as published by SRF for its plant, kept in
   `mill` in `src/data/fabric.ts` with the note "Facility details as published by SRF…".
   Nothing on the page says or implies that UNIKQ owns or runs the plant; keep it that way.
 - **Workshop band:** the figures are in `src/data/workshop.ts` and are all `null`. A null
@@ -197,7 +197,8 @@ buttons back where needed.
   never downloads it. Cloudflare static assets serve `/fabric` from `fabric.html` with no
   extra setup, and so does `npm run dev` / `npm run preview`.
 - Links: on the homepage the nav uses `#section`; on /fabric it uses `/#section`
-  (`src/lib/route.ts`). "Fabric guide" goes to `/#fabric`, the preview button to `/fabric`.
+  (`src/lib/route.ts`). The nav's "Fabric" link and the preview button both open `/fabric`; it is the one nav
+  item that is a page link, not an in-page section, so it is left out of the scroll spy.
 - "What your roof is made of" shows the membrane cutaway photo the client supplied on
   19 Dec 2026 (`public/images/fabric-layers-800.webp` / `-1600.webp`, origin unverified),
   with a numbered marker on each of its seven layers (a row of buttons under it on phones).
@@ -225,14 +226,24 @@ buttons back where needed.
 
 Sits right after "What your roof is made of" (`fabric-page/PartnerBlock.tsx`,
 `PartnerProducts.tsx`; copy in `src/data/partner.ts`). Header band (the block's only H2),
-then three parts with an H3 each: SRF's product range (vertical tabs on desktop, accordion on
-phones), manufacturing footprint, and textile / coating / lacquering (slider + navy band),
+then three parts with an H3 each: SRF's product range (three lines: Tensile Architectural
+Membranes, Awnings, Luxury Tent & Pagodas; vertical tabs on desktop, accordion on phones), manufacturing footprint, and textile / coating / lacquering (slider + navy band),
 then a cyan hand-over strip whose button scrolls to "How we shape it".
 
 - Facts are as published by SRF and supplied by the client; the wording is new. The block
   credits SRF throughout and never says UNIKQ owns the plant or sells these products.
+- **UNIKQ designs, makes and sells its structures; it does not install them.** Keep
+  installation, on-site work and install times out of all copy, meta tags and the social
+  image (`npm run make:images` rebuilds `public/og-image.png` from
+  `scripts/make-social-images.mjs`).
 - SRF is shown only as the maker of the fabric. Keep fabrication, installation and any other
   downstream work out of its copy: that part of the story belongs to UNIKQ.
+- Every partner slot (`partner-plant`, `partner-weaving`, `partner-coating`,
+  `partner-lacquering`, `product-01` to `product-03`) now holds a free-licence Wikimedia
+  Commons photo (looms, a jacquard weaving hall, two textile finishing machines with the
+  maker's nameplate blurred, airport membrane canopies, terrace awnings, glamping tents),
+  credited in the footer and marked "Illustrative image". None shows SRF or UNIKQ, and the
+  block names no SRF location. Replace them with photos SRF permits, or UNIKQ's own.
 - Every image is a slot in `src/data/images.ts` with `art: 'slot'`: until its file is set,
   it shows a navy panel naming the slot plus the "Illustrative image" chip. Never use images
   from srf.com unless SRF has given written permission. To add one, save it under the file
@@ -246,19 +257,8 @@ then a cyan hand-over strip whose button scrolls to "How we shape it".
 | `partner-coating`    | `public/images/partner-coating.webp`    | Textile slider, slide 2       | Coating line                               |
 | `partner-lacquering` | `public/images/partner-lacquering.webp` | Textile slider, slide 3       | Lacquering / printing line                 |
 | `product-01`         | `public/images/product-01.webp`         | Product range panel, 4:3      | Tensile Architectural Membranes (DURATENS) |
-| `product-02`         | `public/images/product-02.webp`         | Product range panel, 4:3      | Inflatables                                |
-| `product-03`         | `public/images/product-03.webp`         | Product range panel, 4:3      | Pond Liners / Biofloc / Oil Boom Barriers  |
-| `product-04`         | `public/images/product-04.webp`         | Product range panel, 4:3      | Dynamic Tarpaulins                         |
-| `product-05`         | `public/images/product-05.webp`         | Product range panel, 4:3      | Static Covers (DURASHIELD TARPS)           |
-| `product-06`         | `public/images/product-06.webp`         | Product range panel, 4:3      | Awnings (FABAWN)                           |
-| `product-07`         | `public/images/product-07.webp`         | Product range panel, 4:3      | Auto Canopy (TUFTOP)                       |
-| `product-08`         | `public/images/product-08.webp`         | Product range panel, 4:3      | Hangar Cover                               |
-| `product-09`         | `public/images/product-09.webp`         | Product range panel, 4:3      | Ducting Fabrics                            |
-| `product-10`         | `public/images/product-10.webp`         | Product range panel, 4:3      | Sports Goods                               |
-| `product-11`         | `public/images/product-11.webp`         | Product range panel, 4:3      | Biogas Membranes                           |
-| `product-12`         | `public/images/product-12.webp`         | Product range panel, 4:3      | Tank Liners (Food Grade)                   |
-| `product-13`         | `public/images/product-13.webp`         | Product range panel, 4:3      | Luxury Tent & Pagodas                      |
-| `product-14`         | `public/images/product-14.webp`         | Product range panel, 4:3      | Truck Side Curtains                        |
+| `product-02`         | `public/images/product-02.webp`         | Product range panel, 4:3      | Awnings (FABAWN)                           |
+| `product-03`         | `public/images/product-03.webp`         | Product range panel, 4:3      | Luxury Tent & Pagodas                      |
 
 ### Slider images still to supply
 
@@ -340,7 +340,7 @@ workshop slides should become UNIKQ's own photos.
   click on the dim backdrop shrinks it back, and focus returns to the card. The page behind
   is locked while it is open, and Tab stays inside the article.
 - The article text is in `src/data/blog.ts`. It uses only facts already on the site (fabric
-  guide, benefits, how it works, the install time). The fabric article shows the same
+  guide, benefits, how it works). The fabric article shows the same
   comparison table as the Fabric guide. Reading time is worked out from the word count.
 - Each article ends with "Get free quote", which closes it and scrolls to the form, and a
   link to the related section (the fabric article links to /fabric#compare).
@@ -416,8 +416,7 @@ These checks ran in headless Chrome against `npm run preview`:
 - **Widths:** 360, 390, 768, 1024, 1440 and 1920px, plus reduced motion at 1024 and 1440px.
 - **Layout:** no horizontal scroll; one h1, eight h2s, every section labelled; all tap
   targets at least 44px.
-- **Behaviour:** no console errors or warnings; every reveal ends visible; stats reach "800+"
-  and "7-21"; JSON-LD is present. The benefits tour advances, holds on hover, pauses, stops
+- **Behaviour:** no console errors or warnings; every reveal ends visible; the stat reaches "800+"; JSON-LD is present. The benefits tour advances, holds on hover, pauses, stops
   when a benefit is picked, and stays still under reduced motion. No product tiles overlap,
   and every photo loads.
 - **3D:** all four model labels render inside the canvas. Under reduced motion the static

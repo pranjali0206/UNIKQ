@@ -5,7 +5,7 @@ import { navItems } from '../../data/nav';
 import { ui } from '../../data/site';
 import { cn } from '../../lib/cn';
 import { EASE } from '../../lib/motion';
-import { homeLink, isHomePage } from '../../lib/route';
+import { homeLink, isHomePage, navLink } from '../../lib/route';
 import { lockScroll } from '../../lib/smoothScroll';
 import Button from '../ui/Button';
 
@@ -61,7 +61,7 @@ export default function MobileMenu({ open, active, onClose }: Props) {
                 >
                   <a
                     ref={i === 0 ? firstLinkRef : undefined}
-                    href={homeLink(item.href)}
+                    href={navLink(item.href)}
                     aria-current={
                       active === item.id ? (isHomePage() ? 'location' : 'page') : undefined
                     }

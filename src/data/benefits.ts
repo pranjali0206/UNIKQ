@@ -57,10 +57,10 @@ export const benefitItems: Benefit[] = [
   },
   {
     number: '06',
-    title: 'Fast installation',
-    body: 'Installed in 7 to 21 days after design approval.',
+    title: 'Can be taken down and reused',
+    body: 'Bolted steel and fabric can be taken down and used again, not demolished.',
     photo: 'benefit06',
-    subject: 'Installation crew fitting a membrane or raising a mast',
+    subject: 'A fabric structure being taken down for reuse',
     fit: 'xMinYMid slice',
   },
 ];

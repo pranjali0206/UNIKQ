@@ -4,6 +4,5 @@ export const processSteps: ProcessStep[] = [
   { title: 'Site visit', detail: 'Measure the space' },
   { title: 'Design', detail: 'Drawings for approval' },
   { title: 'Fabrication', detail: 'Steel and membrane' },
-  { title: 'Installation', detail: '7 to 21 days' },
-  { title: 'Handover', detail: 'Ready to use' },
+  { title: 'Handover', detail: 'Your finished structure' },
 ];

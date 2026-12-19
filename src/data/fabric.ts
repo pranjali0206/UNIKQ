@@ -116,7 +116,7 @@ export const fabricUi = {
   layerLabel: (l: Layer) => `Layer ${l.id}: ${l.name}`,
   layerOf: (id: LayerId) => `Layer ${id} of 0${layers.length}`,
   madeByLabel: 'Fabric made by',
-  shapedByLabel: 'Shaped and installed by',
+  shapedByLabel: 'Shaped by',
   fromDatasheet: 'From datasheet',
   pause: 'Pause',
   play: 'Play',
@@ -156,14 +156,14 @@ export const sliderUi = {
 };
 
 /**
- * "Where the fabric is made". Facts as published by SRF for its Gummidipoondi
+ * "Where the fabric is made". Facts as published by SRF for its
  * plant (supplied in the brief). UNIKQ does not own or run this plant: keep the
  * wording that says so.
  */
 export const mill = {
   eyebrow: 'The mill',
   title: 'Where the fabric is made',
-  body: 'Our membrane is SRF Duratens. It is produced by SRF at an integrated plant in Gummidipoondi, Tamil Nadu, where weaving, coating, printing and lacquering happen on one site.',
+  body: 'Our membrane is SRF Duratens. It is produced by SRF at an integrated plant where weaving, coating, printing and lacquering happen on one site.',
   sliderLabel: 'How the membrane is made',
   slides: ['millWeaving', 'millCoating', 'millRolls'] as ImageKey[],
   stats: [
@@ -172,7 +172,7 @@ export const mill = {
     { value: 'ISO 9001, 14001, 45001', label: 'certified plant' },
     { value: 'Yarn to fabric', label: 'on one site' },
   ] as Stat[],
-  note: 'Facility details as published by SRF. Fabric manufactured by SRF; structures engineered and installed by UNIKQ.',
+  note: 'Facility details as published by SRF. Fabric manufactured by SRF; structures designed and made by UNIKQ.',
 };
 
 /** "What the membrane offers": features of SRF Duratens, in plain words. */
@@ -263,8 +263,8 @@ export const fabricPage = {
       },
       {
         id: 'tension',
-        title: 'Tensioning',
-        text: 'On site the membrane is lifted and pulled tight until it holds its shape on its own.',
+        title: 'Steel frame',
+        text: 'The steel frame is fabricated alongside, sized to hold the finished membrane tight.',
         image: null as ImageKey | null,
       },
     ],
