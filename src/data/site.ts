@@ -18,7 +18,7 @@ export const hero = {
   titleAccent: 'to last.',
   body: 'Car parking sheds, entrance canopies, pool covers and amphitheater roofs. Designed and made by one team, from the first sketch to the finished structure.',
   primary: { label: 'Explore products', href: '#products' },
-  secondary: { label: 'Get free quote', href: '#contact' },
+  secondary: { label: 'Explore the fabric', href: '/fabric' },
   chips: ['800+ projects', 'Designed for your site', 'UV, water and fire resistant fabrics'],
   banners: {
     label: 'How the fabric is made',
