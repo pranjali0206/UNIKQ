@@ -329,13 +329,14 @@ workshop slides should become UNIKQ's own photos.
 **Products (collage)**
 
 - The eight products sit in independent masonry columns, so a short tile never leaves a gap
-  under it: three columns on desktop (the heading tops the first), two on tablets, one on
-  phones. On phones the tiles change width and alternate left and right for the same uneven
-  rhythm. The tables are `COLUMNS` and `TILES` in `src/components/sections/Products.tsx`.
+  under it: three columns on desktop (the heading tops the first), two on tablets and
+  phones. Phones show four products (`PHONE_FIRST` per column) as small tiles with just the
+  name, one column wider and the other starting lower; "View all products" opens the other
+  four in place, because there is no `/products` page yet. The tables are `COLUMNS` and `TILES` in `src/components/sections/Products.tsx`.
 - On desktop the second and third columns start lower and drift at different speeds as you
   scroll (not under reduced motion).
 - Each tile is one link, labelled by the product name and described by its short article. The
-  article shows on hover or focus. On touch screens, below 640px and under reduced motion it
+  article shows on hover or focus. On touch tablets and under reduced motion it
   is always visible, and the navy gradient then covers the whole tile so the text stays
   readable.
 - The articles describe what each product is. They contain no figures or claims. The "U"

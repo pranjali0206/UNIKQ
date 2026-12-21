@@ -23,21 +23,25 @@ type Props = {
   kind: TileKind;
   /** 3-column tiles on desktop: smaller name. */
   small?: boolean;
+  /** Two-column phone tiles: name only, on a clearer photo. */
+  compact?: boolean;
   /** Position within its desktop row; staggers the entrance by 90ms per step. */
   order: number;
-  /** Grid placement, offsets and aspect ratios (from the layout table in Products). */
-  className: string;
+  /** Aspect ratio class (from the layout table in Products). */
   aspect: string;
   /** Scroll progress through the section (0 to 1), shared by every tile. */
   progress: MotionValue<number>;
 };
 
 /** Round "U" monogram badge (stand-in until the official logo mark is supplied). */
-function Badge() {
+function Badge({ compact }: { compact?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="bg-paper text-navy font-heading shadow-soft absolute top-4 left-4 z-10 grid size-10 place-items-center rounded-full text-sm font-bold"
+      className={cn(
+        'bg-paper text-navy font-heading shadow-soft absolute z-10 grid place-items-center rounded-full font-bold',
+        compact ? 'top-3 left-3 size-8 text-xs' : 'top-4 left-4 size-10 text-sm',
+      )}
     >
       U
     </span>
@@ -67,14 +71,15 @@ const settle = {
  * One product in the collage: a full-bleed photo (or the drawn fallback) that
  * links to its product page. On hover or keyboard focus the photo zooms, the
  * gradient rises over the whole tile and the short article slides up under
- * the name. On touch screens and phones the article is always shown.
+ * the name. On touch screens the article is always shown; compact phone tiles
+ * keep it for screen readers only.
  */
 export default function ProductTile({
   product,
   kind,
   small,
+  compact,
   order,
-  className,
   aspect,
   progress,
 }: Props) {
@@ -105,7 +110,7 @@ export default function ProductTile({
   const descId = `product-${product.slug}-desc`;
 
   return (
-    <li className={cn('product-tile', className)}>
+    <li className="product-tile">
       {/* The in-view trigger sits on this unclipped wrapper: a fully clipped
           element never registers as in view. Children inherit the variant. */}
       <motion.div
@@ -130,7 +135,7 @@ export default function ProductTile({
             <motion.div custom={order} variants={settle} className="absolute inset-0">
               <Photo
                 image={product.image}
-                sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 55vw"
                 className="h-full w-full"
                 mediaClassName="transition-transform duration-[600ms] ease-[var(--ease-reveal)] group-hover:scale-[1.08] group-focus-visible:scale-[1.08]"
               />
@@ -141,20 +146,34 @@ export default function ProductTile({
                 the whole tile so the text stays readable. */}
             <span
               aria-hidden="true"
-              className="from-navy/95 via-navy/60 hover-reveal:scale-y-[0.55] hover-reveal:group-hover:scale-y-100 hover-reveal:group-focus-visible:scale-y-100 absolute inset-0 origin-bottom scale-y-100 bg-gradient-to-t to-transparent transition-transform duration-500 ease-[var(--ease-reveal)]"
+              className={cn(
+                'from-navy/95 via-navy/60 absolute inset-0 origin-bottom bg-gradient-to-t to-transparent',
+                compact
+                  ? 'scale-y-[0.6]'
+                  : 'hover-reveal:scale-y-[0.55] hover-reveal:group-hover:scale-y-100 hover-reveal:group-focus-visible:scale-y-100 scale-y-100 transition-transform duration-500 ease-[var(--ease-reveal)]',
+              )}
             />
 
-            <Badge />
+            <Badge compact={compact} />
 
             <div
               ref={blockRef}
-              className="hover-reveal:translate-y-[var(--desc-h,0px)] hover-reveal:group-hover:translate-y-0 hover-reveal:group-focus-visible:translate-y-0 absolute inset-x-0 bottom-0 p-5 pr-[76px] transition-transform duration-500 ease-[var(--ease-reveal)]"
+              className={cn(
+                'absolute inset-x-0 bottom-0',
+                compact
+                  ? 'p-3'
+                  : 'hover-reveal:translate-y-[var(--desc-h,0px)] hover-reveal:group-hover:translate-y-0 hover-reveal:group-focus-visible:translate-y-0 p-5 pr-[76px] transition-transform duration-500 ease-[var(--ease-reveal)]',
+              )}
             >
               <h3
                 id={nameId}
                 className={cn(
                   'font-heading text-paper text-legible leading-tight font-semibold',
-                  small ? 'text-[22px] lg:text-lg' : 'text-[22px]',
+                  compact
+                    ? 'text-[clamp(14px,4.2vw,17px)]'
+                    : small
+                      ? 'text-[22px] lg:text-lg'
+                      : 'text-[22px]',
                 )}
               >
                 {product.name}
@@ -162,7 +181,11 @@ export default function ProductTile({
               <p
                 ref={descRef}
                 id={descId}
-                className="text-paper/90 hover-reveal:translate-y-4 hover-reveal:opacity-0 hover-reveal:group-hover:translate-y-0 hover-reveal:group-hover:opacity-100 hover-reveal:group-focus-visible:translate-y-0 hover-reveal:group-focus-visible:opacity-100 mt-2 text-[15px] leading-snug transition-[opacity,translate] duration-500 ease-[var(--ease-reveal)]"
+                className={
+                  compact
+                    ? 'sr-only'
+                    : 'text-paper/90 hover-reveal:translate-y-4 hover-reveal:opacity-0 hover-reveal:group-hover:translate-y-0 hover-reveal:group-hover:opacity-100 hover-reveal:group-focus-visible:translate-y-0 hover-reveal:group-focus-visible:opacity-100 mt-2 text-[15px] leading-snug transition-[opacity,translate] duration-500 ease-[var(--ease-reveal)]'
+                }
               >
                 {product.summary}
               </p>
@@ -171,7 +194,10 @@ export default function ProductTile({
             {/* Arrow circle: outline at rest, fills sky on hover. */}
             <span
               aria-hidden="true"
-              className="border-paper/85 absolute right-5 bottom-5 grid size-11 place-items-center rounded-full border-2"
+              className={cn(
+                'border-paper/85 absolute grid place-items-center rounded-full border-2',
+                compact ? 'bg-navy/45 top-3 right-3 size-8' : 'right-5 bottom-5 size-11',
+              )}
             >
               <span className="bg-sky absolute inset-[-2px] scale-75 rounded-full opacity-0 transition-[opacity,scale] duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100" />
               <ArrowRight
