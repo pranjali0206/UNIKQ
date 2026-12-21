@@ -3,7 +3,7 @@ export type NavItem = { label: string; href: `#${string}` | `/${string}`; id: st
 
 export const navItems: NavItem[] = [
   { label: 'Products', href: '#products', id: 'products' },
-  { label: 'How it works', href: '#how-it-works', id: 'how-it-works' },
+  { label: 'How it works', href: '/fabric#how-it-works', id: 'how-it-works' },
   { label: 'Fabric', href: '/fabric', id: 'fabric' },
   { label: 'Why us', href: '#why-us', id: 'why-us' },
   { label: 'FAQ', href: '#faq', id: 'faq' },

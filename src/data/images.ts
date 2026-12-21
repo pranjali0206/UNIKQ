@@ -469,8 +469,8 @@ export const textures = {
 >;
 
 // Hero banners. Five photos of fabric being made, supplied by the client on
-// 19 Dec 2026, in the order the cloth is made (yarn, weaving, coating,
-// finishing, finished rolls). Origin and licence NOT verified; they look
+// 19 Dec 2026. Order chosen by the client: finishing first, then weaving,
+// coating, finished rolls, and yarn last. Origin and licence NOT verified; they look
 // AI-generated. Converted to WebP at 800 and 1600px wide (originals 1672x941).
 // The quotes speak about the fabric only: never imply UNIKQ owns the mill.
 // See README "Hero banners" before going live.
@@ -505,9 +505,9 @@ const banner = (id: string, alt: string, quote: string): BannerEntry => ({
 // The first banner is shown on load and preloaded in index.html.
 export const heroBanners: BannerEntry[] = [
   banner(
-    'yarn',
-    'Rows of white yarn cones feeding machines in a blue-lit textile mill',
-    'Every roof begins as a single thread.',
+    'finishing',
+    'White fabric folding off a finishing machine onto a pallet',
+    'Finished with care, metre by metre.',
   ),
   banner(
     'weaving',
@@ -518,11 +518,6 @@ export const heroBanners: BannerEntry[] = [
     'coating',
     'White fabric leaving a coating line and winding onto a large roll',
     'Coated to stand up to sun and rain.',
-  ),
-  banner(
-    'finishing',
-    'White fabric folding off a finishing machine onto a pallet',
-    'Finished with care, metre by metre.',
   ),
   banner(
     'rolls',

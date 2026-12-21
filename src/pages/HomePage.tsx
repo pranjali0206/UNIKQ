@@ -14,7 +14,7 @@ import Contact from '../components/sections/Contact';
 import FabricPreview from '../components/sections/FabricPreview';
 import Faq from '../components/sections/Faq';
 import Hero from '../components/sections/Hero';
-import HowItWorks from '../components/sections/how-it-works/HowItWorks';
+import Making from '../components/sections/Making';
 import Products from '../components/sections/Products';
 import WhyUs from '../components/sections/WhyUs';
 import { ui } from '../data/site';
@@ -77,10 +77,10 @@ export default function HomePage() {
         <main id="main">
           <Hero />
           <Deferred order={1}>
-            <Products />
+            <Making />
           </Deferred>
           <Deferred order={2}>
-            <HowItWorks />
+            <Products />
           </Deferred>
           <Deferred order={3}>
             <Benefits />

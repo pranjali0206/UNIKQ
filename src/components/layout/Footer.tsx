@@ -7,7 +7,7 @@ const CREDITS = [
   ...Object.values(images as Record<string, ImageEntry>),
   ...Object.values(textures),
 ].filter((img) => img.license);
-import { homeLink } from '../../lib/route';
+import { homeLink, navLink } from '../../lib/route';
 import Logo from '../ui/Logo';
 import FooterMesh from './FooterMesh';
 
@@ -34,7 +34,7 @@ export default function Footer() {
           <ul className="mt-3">
             {footer.quickLinks.map((item) => (
               <li key={item.href}>
-                <a href={homeLink(item.href)} className={linkClass}>
+                <a href={navLink(item.href)} className={linkClass}>
                   {item.label}
                 </a>
               </li>

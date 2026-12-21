@@ -146,7 +146,7 @@ export const articles: Record<string, Article> = {
         ],
       },
     ],
-    related: { label: 'Try it on the 3D model', href: '#how-it-works' },
+    related: { label: 'Try it on the 3D model', href: '/fabric#how-it-works' },
   },
 };
 

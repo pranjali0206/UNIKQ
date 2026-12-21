@@ -6,9 +6,6 @@ let lenis: Lenis | null = null;
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Offset so section tops land below the compact navbar. */
-const NAV_OFFSET = -60;
-
 export function startSmoothScroll(): () => void {
   if (prefersReducedMotion()) return () => {};
   lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: false });
@@ -38,7 +35,8 @@ export function scrollToHash(hash: string) {
   const top = id === 'top' || !target;
 
   if (lenis) {
-    lenis.scrollTo(top ? 0 : target, { offset: top ? 0 : NAV_OFFSET });
+    // Lands below the navbar: Lenis applies the page's scroll-padding-top itself.
+    lenis.scrollTo(top ? 0 : target);
   } else if (top) {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   } else {
@@ -52,16 +50,15 @@ export function scrollToHash(hash: string) {
   if (history.replaceState) history.replaceState(null, '', top ? location.pathname : `#${id}`);
 }
 
-/** Route every same-page anchor click through Lenis. */
+/** Route every same-page anchor click through Lenis, also when written with the page's path (/fabric#compare). */
 export function interceptAnchorClicks(): () => void {
   const onClick = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const link = (e.target as Element | null)?.closest?.('a[href^="#"]');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (!href || href === '#') return;
+    const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href*="#"]');
+    if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    if (link.hash.length < 2) return;
     e.preventDefault();
-    scrollToHash(href);
+    scrollToHash(link.hash);
   };
   document.addEventListener('click', onClick);
   return () => document.removeEventListener('click', onClick);

@@ -15,6 +15,7 @@ import Navbar from '../components/layout/Navbar';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import FabricGuide from '../components/sections/FabricGuide';
 import FabricPreview from '../components/sections/FabricPreview';
+import HowItWorks from '../components/sections/how-it-works/HowItWorks';
 import { mill } from '../data/fabric';
 import { workshop } from '../data/workshop';
 import { ui } from '../data/site';
@@ -45,6 +46,7 @@ export default function FabricPage() {
         <SliderBand id="workshop" copy={workshop} tone="sky" />
         <FabricDemos />
         <FabricGuide />
+        <HowItWorks />
         <FabricSpecs />
         <FabricShaping />
         <FabricClosing />

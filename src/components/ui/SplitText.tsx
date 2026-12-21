@@ -5,7 +5,7 @@ export type TextSegment = { text: string; className?: string };
 
 type Props = {
   segments: TextSegment[];
-  as?: 'h1' | 'h2' | 'h3';
+  as?: 'h1' | 'h2' | 'h3' | 'p';
   /** Start the reveal. When omitted, it starts once the heading scrolls into view. */
   play?: boolean;
   delayMs?: number;

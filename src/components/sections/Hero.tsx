@@ -152,7 +152,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <CurveDivider className="text-mist" />
+      <CurveDivider className="text-paper" />
     </section>
   );
 }

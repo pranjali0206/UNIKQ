@@ -19,7 +19,7 @@ export const hero = {
   body: 'Car parking sheds, entrance canopies, pool covers and amphitheater roofs. Designed and made by one team, from the first sketch to the finished structure.',
   primary: { label: 'Explore products', href: '#products' },
   secondary: { label: 'Get free quote', href: '#contact' },
-  chips: ['800+ projects', 'Designed and made in-house', 'UV, water and fire resistant fabrics'],
+  chips: ['800+ projects', 'Designed for your site', 'UV, water and fire resistant fabrics'],
   banners: {
     label: 'How the fabric is made',
     slide: (n: number, total: number) => `${n} of ${total}`,
@@ -88,7 +88,7 @@ export const benefits = {
 
 export const whyUs = {
   title: 'Why choose UNIKQ?',
-  body: 'One team takes your structure from the first site visit to the finished product: design, steel and membrane, all made in-house, with clear pricing at every step.',
+  body: 'Every site is different, so we start with yours. One team measures your space, designs a structure to fit it and sees it through to the finished product, with clear pricing at every step.',
   /** Word in the title set in a sky gradient with a hand-drawn underline. */
   titleHighlight: 'UNIKQ',
   /** Phrases in the body set in white with a thin sky underline. */
@@ -105,8 +105,8 @@ export const whyUs = {
     {
       kind: 'feature',
       icon: 'factory',
-      title: 'Made in-house',
-      body: 'Steel and membrane made in our own workshop.',
+      title: 'Fabric by SRF',
+      body: "Membrane from one of India's largest makers of coated fabrics.",
     },
     {
       kind: 'feature',
@@ -140,8 +140,8 @@ export const faq = {
       a: 'Car parking sheds, entrance canopies, pergolas, outdoor umbrellas, swimming pool covers, amphitheater roofs, retractable canopies, walkway covers and custom fabric structures.',
     },
     {
-      q: 'Do you make the structures yourselves?',
-      a: 'Yes. We design and make every structure in our own workshop: the steel frame is fabricated, and the membrane is patterned, cut and welded to fit it.',
+      q: 'What do I get when I order a structure?',
+      a: 'A finished structure designed for your site: a steel frame, and a fabric membrane patterned, cut and welded to fit it. You approve the drawings before anything is made.',
     },
     {
       q: 'How do I buy a structure?',
@@ -226,7 +226,7 @@ export const footer = {
   quickLinks: [
     { label: 'Home', href: '#top' },
     { label: 'Products', href: '#products' },
-    { label: 'How it works', href: '#how-it-works' },
+    { label: 'How it works', href: '/fabric#how-it-works' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
   ],

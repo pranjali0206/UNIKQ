@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Pause, Play, Quote } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, Quote } from 'lucide-react';
 import { heroBanners } from '../../data/images';
 import type { BannerCarousel } from '../../hooks/useBannerCarousel';
 import { BANNER_INTERVAL_MS } from '../../hooks/useBannerCarousel';
@@ -54,14 +54,18 @@ export function BannerSlides({ carousel }: { carousel: Carousel }) {
 /**
  * The current banner's quote, set as plain text in the hero's top-right corner
  * (bottom of the hero on phones). It writes itself in word by word each time
- * the banner changes. Only a progress line and a pause button remain as
- * controls: anything that changes on its own needs a way to stop it.
+ * the banner changes. Controls: a progress line, grey arrows to step through
+ * the photos, and a pause button (anything that changes on its own needs a way
+ * to stop it).
  */
 export function BannerQuote({ carousel, className }: { carousel: Carousel; className?: string }) {
-  const { index, paused, setPaused, setHeld, autoplay, reduce } = carousel;
+  const { index, show, paused, setPaused, setHeld, autoplay, reduce } = carousel;
   const b = heroBanners[index];
   const copy = hero.banners;
   const words = b.quote.split(' ');
+  // Grey arrows on a navy disc, so they stay visible over the white cloth.
+  const arrowClass =
+    'bg-navy/70 hover:bg-navy grid size-11 place-items-center rounded-full border border-[#b4bac3]/50 text-[#b4bac3] backdrop-blur-sm transition-colors duration-200';
 
   return (
     <div
@@ -70,7 +74,10 @@ export function BannerQuote({ carousel, className }: { carousel: Carousel; class
       aria-label={copy.label}
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
+      // Keyboard focus only: a tapped button keeps focus and would stop autoplay for good.
+      onFocus={(e) => {
+        if (e.target.matches(':focus-visible')) setHeld(true);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setHeld(false);
       }}
@@ -110,6 +117,22 @@ export function BannerQuote({ carousel, className }: { carousel: Carousel; class
             style={{ animationDuration: `${BANNER_INTERVAL_MS}ms` }}
           />
         </div>
+        <button
+          type="button"
+          className={arrowClass}
+          aria-label={copy.previous}
+          onClick={() => show(index - 1, true)}
+        >
+          <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={2.25} />
+        </button>
+        <button
+          type="button"
+          className={arrowClass}
+          aria-label={copy.next}
+          onClick={() => show(index + 1, true)}
+        >
+          <ChevronRight aria-hidden="true" className="size-5" strokeWidth={2.25} />
+        </button>
         <button
           type="button"
           className="border-paper/40 text-paper hover:bg-paper/15 grid size-11 place-items-center rounded-full border backdrop-blur-sm transition-colors duration-200"

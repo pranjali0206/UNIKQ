@@ -31,6 +31,7 @@ npm run preview    # serve dist/ locally
 src/data/          All copy and facts. Edit text here, never in components.
   site.ts          Contact facts, hero (incl. banner labels), every section's copy, form, footer
   nav.ts           Navbar and footer links
+  making.ts        The four photo tiles after the hero ("Engineered at every stage")
   products.ts      The eight products: name, link slug, image key, short article
   benefits.ts      The six benefits (number, title, text) and the photo in each wheel blade
   process.ts       The five process steps
@@ -46,19 +47,48 @@ src/lib/           motion tokens, validation, submitEnquiry, smooth scroll, defe
 src/index.css      Design tokens (colours, fonts, radii, shadows) and global CSS
 ```
 
+## Making tiles
+
+"Engineered at every stage" (`#making`) follows the hero: four photos, each a link to its
+section on `/fabric`. Copy, alt text, panel colours and links are in `src/data/making.ts`,
+the layout and animation in the `.making-*` rules in `src/index.css`. There are two layouts:
+
+- **Desktop (1024px and up, `MakingMosaicTile.tsx`):** a mosaic with the titles on the photos. A
+  tile opens on hover or keyboard focus: its colour sweeps over the photo and the text rises.
+- **Phones and tablets (`MakingTile.tsx`):** every photo shows whole and untinted, with its words
+  always open on a coloured panel below. Stacked on phones, two by two from 768px.
+
+Under reduced motion everything is open and still.
+
+| Tile | Photo                                 |
+| ---- | ------------------------------------- |
+| 01   | `public/images/making-yarn.webp`      |
+| 02   | `public/images/making-chemistry.webp` |
+| 03   | `public/images/making-coating.webp`   |
+| 04   | `public/images/making-workshop.webp`  |
+
+The photos were supplied at 1456x819, so that is the largest size served (no 1920px version:
+it would only be upscaled). To replace one, save the new WebP under the same name, then run
+`node scripts/to-webp.mjs public/images/making-yarn.webp making-yarn 640,1024` for the small
+sizes, and update `makingImage` in `making.ts` if the size differs. A missing file leaves a
+navy space.
+
+**Check before going live:** the photos look AI-generated and their origin is not recorded. The
+workshop one sits beside the words "In our Indore workshop": use a real photo of it if possible.
+
 ## Hero banners
 
-The hero shows five photos of fabric being made, supplied by the client on 19 Dec 2026, in
-the order the cloth is made: yarn, weaving, coating, finishing, finished rolls. They are
+The hero shows four photos of fabric being made, supplied by the client on 19 Dec 2026. The
+order is the client's choice: finishing, weaving, coating, finished rolls. They are
 full-bleed and crossfade every 6.5 seconds. Each has a short quote about the fabric, set as
 plain text in the top-right corner (at the bottom on phones), which writes itself in word by
-word. The only remaining control is a pause button: anything that moves on its own must be
-stoppable (WCAG 2.2.2). Autoplay also pauses on hover and focus, stops while the hero is off
+word. Grey arrows step through the photos, next to a pause button: anything that moves on its
+own must be stoppable (WCAG 2.2.2). Autoplay also pauses on hover and keyboard focus, stops while the hero is off
 screen, and is off for visitors who prefer reduced motion.
 
 Edit the images, alt text and quotes in `heroBanners` in `src/data/images.ts`. Files are
 `public/images/banner-<id>-800.webp` and `-1600.webp` (originals 1672x941). The first one
-(`banner-yarn`) is preloaded in `index.html`; change that link if the order changes.
+(`banner-finishing`) is preloaded in `index.html`; change that link if the order changes.
 
 **Check before going live:** the photos look AI-generated and their origin is not recorded.
 Confirm the client may use them commercially. The quotes speak about the fabric only: they
@@ -178,7 +208,8 @@ buttons back where needed.
 - **/fabric order, below the hero (unchanged):** What your roof is made of (the homepage
   section, larger, no button) → Where the fabric is made (mill slider + navy band) → What the
   membrane offers (six features) → Where your roof takes shape (workshop slider + cyan band)
-  → What it can take → Which fabric to choose → Specifications → How we shape it → closing.
+  → What it can take → Which fabric to choose → How a tensile structure carries load (the 3D
+  model, moved from the homepage) → Specifications → How we shape it → closing.
 - **Mill band:** the facts are as published by SRF for its plant, kept in
   `mill` in `src/data/fabric.ts` with the note "Facility details as published by SRF…".
   Nothing on the page says or implies that UNIKQ owns or runs the plant; keep it that way.
@@ -197,8 +228,9 @@ buttons back where needed.
   never downloads it. Cloudflare static assets serve `/fabric` from `fabric.html` with no
   extra setup, and so does `npm run dev` / `npm run preview`.
 - Links: on the homepage the nav uses `#section`; on /fabric it uses `/#section`
-  (`src/lib/route.ts`). The nav's "Fabric" link and the preview button both open `/fabric`; it is the one nav
-  item that is a page link, not an in-page section, so it is left out of the scroll spy.
+  (`src/lib/route.ts`). The nav's "Fabric" and "How it works" links open `/fabric` and
+  `/fabric#how-it-works`; they are page links, not homepage sections, so they are left out of
+  the scroll spy.
 - "What your roof is made of" shows the membrane cutaway photo the client supplied on
   19 Dec 2026 (`public/images/fabric-layers-800.webp` / `-1600.webp`, origin unverified),
   with a numbered marker on each of its seven layers (a row of buttons under it on phones).
@@ -363,7 +395,7 @@ workshop slides should become UNIKQ's own photos.
 - The process timeline below was recoloured for the navy background.
 - Under reduced motion the borders are plain sky: nothing travels, counts or drifts.
 
-**How it works (3D)**
+**How it works (3D)** (on /fabric, id `how-it-works`)
 
 - The cloth is a Verlet simulation with pre-stress, settled before first paint. Load path is
   on by default; wind runs from Calm to Strong.

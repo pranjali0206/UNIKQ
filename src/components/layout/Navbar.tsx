@@ -10,7 +10,7 @@ import Button from '../ui/Button';
 import Logo from '../ui/Logo';
 import MobileMenu from './MobileMenu';
 
-// Only in-page links take part in the scroll spy; the Fabric link opens /fabric.
+// Only in-page links take part in the scroll spy; the others open /fabric.
 const sectionIds = navItems.filter((n) => n.href.startsWith('#')).map((n) => n.id);
 
 /**
