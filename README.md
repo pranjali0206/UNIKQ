@@ -34,7 +34,6 @@ src/data/          All copy and facts. Edit text here, never in components.
   making.ts        The four photo tiles after the hero ("Built to span | BUILT TO LAST")
   products.ts      The eight products: name, link slug, image key, short article
   benefits.ts      The six benefits (number, title, text) and the photo in each wheel blade
-  process.ts       The five process steps
   fabrics.ts       Fabric guide table and callouts (now on /fabric)
   fabric.ts        The fabric feature: seven layers, facts, credits, /fabric copy
   images.ts        Every image slot, plus the hero banners and their quotes
@@ -363,7 +362,6 @@ accordion on phones), from first thread to final finish, and weaving / coating /
   "800+" still fits its tile on 360-390px phones (about 41px there).
 - "UNIKQ" in the heading, and "One team" and "clear pricing" in the paragraph, are
   highlighted. The phrases are listed in `whyUs` in `src/data/site.ts`.
-- The process timeline below was recoloured for the navy background.
 - Under reduced motion the borders are plain sky: nothing travels, counts or drifts.
 
 **How it works (3D)** (on /fabric, id `how-it-works`)

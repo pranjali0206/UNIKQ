@@ -127,7 +127,6 @@ export const whyUs = {
       body: 'Every structure is drawn for its site.',
     },
   ],
-  processTitle: 'From site visit to finished structure',
 } as const;
 
 export const faq = {

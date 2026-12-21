@@ -2,16 +2,13 @@ import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'fr
 import { Layers, ReceiptText, Ruler, ShieldCheck, UsersRound } from 'lucide-react';
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode, RefObject } from 'react';
-import { processSteps } from '../../data/process';
 import { whyUs as copy } from '../../data/site';
 import { useCountUp } from '../../hooks/useCountUp';
 import { cn } from '../../lib/cn';
 import { clipRise, EASE } from '../../lib/motion';
 import Button from '../ui/Button';
-import { Reveal } from '../ui/Reveal';
 import Section from '../ui/Section';
 import SketchPath from '../ui/SketchPath';
-import ProcessTimeline from './ProcessTimeline';
 
 type Tile = (typeof copy.tiles)[number];
 
@@ -368,11 +365,6 @@ export default function WhyUs() {
           ))}
         </ul>
       </div>
-
-      <Reveal className="mt-16 lg:mt-20">
-        <h3 className="text-h3 text-paper mb-8">{copy.processTitle}</h3>
-        <ProcessTimeline steps={processSteps} />
-      </Reveal>
     </Section>
   );
 }
