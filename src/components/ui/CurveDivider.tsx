@@ -1,6 +1,9 @@
 import { cn } from '../../lib/cn';
 
-/** Convex curve, 60px tall, sitting on the bottom edge of a section. */
+/**
+ * Convex curve, 60px tall, standing on the top edge of its parent (overlapping it by
+ * 1px, so no hairline shows between them).
+ */
 export default function CurveDivider({ className }: { className?: string }) {
   return (
     <svg
@@ -9,7 +12,7 @@ export default function CurveDivider({ className }: { className?: string }) {
       viewBox="0 0 1440 60"
       preserveAspectRatio="none"
       className={cn(
-        'pointer-events-none absolute inset-x-0 bottom-0 block h-[60px] w-full',
+        'pointer-events-none absolute inset-x-0 bottom-[calc(100%-1px)] block h-[60px] w-full',
         className,
       )}
     >

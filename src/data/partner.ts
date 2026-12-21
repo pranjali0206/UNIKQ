@@ -1,18 +1,15 @@
 import type { ImageKey } from './images';
 
 /**
- * "Our fabric partner": SRF, the maker of the membrane UNIKQ builds with.
- * Facts are as published by SRF (supplied in the brief); the wording is our own.
- * SRF is shown only as the maker of the fabric: no fabrication, installation or
- * other downstream work is credited to it. Nothing here may say or imply that
- * UNIKQ owns the facilities or sells the products.
+ * "Our fabric" block on /fabric: what the membrane is and how such cloth is made.
+ * UNIKQ buys the fabric from a specialist mill, which is never named. Do not add the
+ * mill's own figures, certificates or machinery: without a name they would read as
+ * UNIKQ's claims.
  */
 
 export type PartnerProduct = {
   id: string;
   name: string;
-  /** SRF's brand name for the line, if it has one. */
-  brand: string | null;
   description: string;
   image: ImageKey;
   /** Shown as a cyan tag on the row. */
@@ -22,22 +19,19 @@ export type PartnerProduct = {
 };
 
 export const partnerHeader = {
-  eyebrow: 'Our fabric partner',
-  title: 'Made by SRF, built by UNIKQ',
-  body: "Every membrane we shape is woven and coated by SRF, one of India's largest makers of PVC coated fabrics. Meet the house behind the cloth, and the craft that goes into every roll.",
-  note: 'Facility and product details as published by SRF.',
+  eyebrow: 'Our fabric',
+  title: 'The cloth behind every UNIKQ roof',
+  body: 'Every membrane we shape starts as a PVC coated fabric, woven, coated and lacquered by a specialist mill. See what goes into the cloth before it becomes your roof.',
 };
 
-/** Three lines from SRF's range: the membrane UNIKQ builds with, and two
- * close relatives. SRF makes more; only these are shown. */
+/** The membrane UNIKQ builds with, and two close relatives. */
 export const portfolio = {
-  title: "SRF's coated fabric range",
-  listLabel: 'Product lines',
+  title: 'Coated fabrics and their uses',
+  listLabel: 'Fabric types',
   products: [
     {
       id: '01',
       name: 'Tensile Architectural Membranes',
-      brand: 'DURATENS',
       description:
         'A PVC membrane sealed with a PVDF lacquer, made for the roofs of stadiums, airports, railway stations and canopies.',
       image: 'product-01',
@@ -54,14 +48,12 @@ export const portfolio = {
     {
       id: '02',
       name: 'Awnings',
-      brand: 'FABAWN',
       description: 'Awning fabric for windows, terraces, restaurants and farmhouses.',
       image: 'product-02',
     },
     {
       id: '03',
       name: 'Luxury Tent & Pagodas',
-      brand: null,
       description:
         'Fabric for luxury tents and pagodas, used at events, medical camps and relief shelters.',
       image: 'product-03',
@@ -70,31 +62,22 @@ export const portfolio = {
 };
 
 export const footprint = {
-  title: 'Manufacturing footprint',
-  body: 'SRF makes its fabric from first thread to final finish. Weaving, coating, printing and lacquering all happen on one site, with PVC compounds SRF formulates in-house, so every metre is held to the same exacting standard.',
+  title: 'From first thread to final finish',
+  body: 'The fabric is made in stages: weaving, coating, printing and lacquering. Each one adds something the finished roof depends on, from its strength to its colour and clean surface.',
   image: 'partner-plant' as ImageKey,
 };
 
 export const textile = {
-  title: 'Textile, coating and lacquering',
-  sliderLabel: 'Weaving, coating and lacquering at SRF',
-  slides: ['partner-weaving', 'partner-coating', 'partner-lacquering'] as ImageKey[],
+  title: 'Weaving, coating and lacquering',
+  sliderLabel: 'Coating and lacquering the fabric',
+  slides: ['partner-coating', 'partner-lacquering'] as ImageKey[],
   paragraphs: [
-    'The cloth begins as polyester yarn and is woven, coated and finished in-house. The lines run on machinery from Toray in Japan, Dornier in Germany, Picanol in Belgium and Isotex in Italy, including wide-width lines for coating and printing.',
-    'The plant can produce around 17 million sq. m of coated fabric a year. It is certified to ISO 9001, ISO 14001 and ISO 45001, and SRF was the first manufacturer to hold a BIS licence for tarpaulin products.',
+    'The cloth begins as polyester yarn, woven tight so it can carry tension. PVC is then coated onto both faces, which seals the weave against water and gives the fabric its colour.',
+    'A PVDF lacquer goes on last. It is the outer skin: dirt struggles to stick to it, so the roof stays cleaner and is easier to wash.',
   ],
-  machineryLabel: 'Machinery from',
-  machinery: [
-    { name: 'Toray', country: 'Japan' },
-    { name: 'Dornier', country: 'Germany' },
-    { name: 'Picanol', country: 'Belgium' },
-    { name: 'Isotex', country: 'Italy' },
-  ],
-  certificatesLabel: 'Certified to',
-  certificates: ['ISO 9001', 'ISO 14001', 'ISO 45001'],
 };
 
 export const handover = {
-  text: 'SRF crafts the fabric. UNIKQ shapes it into your roof.',
+  text: 'The mill weaves the fabric. UNIKQ shapes it into your roof.',
   cta: { label: 'See how we shape it', href: '#shaping' },
 };

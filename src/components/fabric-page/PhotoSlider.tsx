@@ -123,7 +123,6 @@ export default function PhotoSlider({ slides, label }: Props) {
                   <Photo
                     image={key}
                     sizes="100vw"
-                    placeholderChip={sliderUi.illustrative}
                     className="size-full"
                     mediaClassName={cn(
                       !reduce && 'transition-transform duration-[6000ms] ease-out',
@@ -136,8 +135,8 @@ export default function PhotoSlider({ slides, label }: Props) {
           })}
         </div>
 
-        {/* Dots and pause in one pill; higher on phones so they clear the image chip. */}
-        <div className="absolute inset-x-0 bottom-14 z-[2] flex justify-center sm:bottom-4">
+        {/* Dots and pause in one pill. */}
+        <div className="absolute inset-x-0 bottom-4 z-[2] flex justify-center">
           <div className="bg-navy/55 flex items-center rounded-full px-1 backdrop-blur-sm">
             {slides.map((key, i) => (
               <button

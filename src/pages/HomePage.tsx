@@ -5,6 +5,7 @@ import FloatingActions from '../components/layout/FloatingActions';
 import Footer from '../components/layout/Footer';
 import MobileActionBar from '../components/layout/MobileActionBar';
 import Navbar from '../components/layout/Navbar';
+import PinnedHero from '../components/layout/PinnedHero';
 import Deferred from '../components/layout/Deferred';
 import Preloader from '../components/layout/Preloader';
 import ScrollProgress from '../components/layout/ScrollProgress';
@@ -17,6 +18,7 @@ import Hero from '../components/sections/Hero';
 import Making from '../components/sections/Making';
 import Products from '../components/sections/Products';
 import WhyUs from '../components/sections/WhyUs';
+import CurveDivider from '../components/ui/CurveDivider';
 import { ui } from '../data/site';
 import { ReadyContext, shouldShowPreloader } from '../lib/preload';
 import { releaseNext } from '../lib/deferredMount';
@@ -75,10 +77,15 @@ export default function HomePage() {
         <Navbar />
 
         <main id="main">
-          <Hero />
-          <Deferred order={1}>
-            <Making />
-          </Deferred>
+          <PinnedHero
+            hero={<Hero />}
+            edge={<CurveDivider className="text-paper" />}
+            className="bg-paper"
+          >
+            <Deferred order={1}>
+              <Making />
+            </Deferred>
+          </PinnedHero>
           <Deferred order={2}>
             <Products />
           </Deferred>

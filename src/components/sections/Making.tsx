@@ -41,7 +41,7 @@ function Mosaic() {
 }
 
 /**
- * "Engineered at every stage": four photos, from yarn to workshop. A hover mosaic
+ * "Built to span | BUILT TO LAST": four photos, from yarn to workshop. A hover mosaic
  * from 1024px; below that, whole photos with their words always open underneath.
  */
 export default function Making() {
@@ -49,28 +49,20 @@ export default function Making() {
 
   return (
     <section id="making" aria-labelledby="making-title" className="making bg-paper">
-      <div className="container-site grid gap-5 pt-[var(--section-pad)] pb-10 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-x-16 lg:pb-14">
-        <div>
-          <SplitText
-            as="p"
-            className="text-eyebrow text-blue"
-            segments={[{ text: making.eyebrow }]}
-          />
-          <SplitText
-            id="making-title"
-            delayMs={90}
-            className="making-title mt-4"
-            segments={[
-              { text: making.titleLead },
-              { text: making.titleAccent, className: 'making-accent' },
-            ]}
-          />
-        </div>
+      <div className="container-site pt-[var(--section-pad)] pb-10 text-center lg:pb-14">
+        <SplitText
+          id="making-title"
+          className="making-title"
+          segments={[
+            { text: `${making.titleLead} `, className: 'making-lead' },
+            { text: making.titleAccent, className: 'making-accent' },
+          ]}
+        />
         <SplitText
           as="p"
-          delayMs={220}
-          className="text-lede text-navy max-w-[52ch] lg:pb-2"
-          segments={[{ text: making.intro }]}
+          delayMs={180}
+          className="making-intro"
+          segments={making.intro.map((line) => ({ text: `${line} `, className: 'sm:block' }))}
         />
       </div>
 

@@ -1,10 +1,8 @@
 // The fabric feature: the homepage preview (#fabric) and the full page at
 // /fabric. All copy for both lives here.
 //
-// Rules: never invent numbers. A spec stays `null` until the fabric maker's
-// datasheet supplies it, and the page then shows "From datasheet". Nothing
-// here is copied from the manufacturer's website or brochure; the drawings
-// are made fresh in code.
+// Rules: never invent numbers. Nothing here is copied from the manufacturer's
+// website or brochure; the drawings are made fresh in code.
 
 import type { ImageKey } from './images';
 
@@ -80,30 +78,8 @@ export const factTiles = [
   { value: facts.lacqueredFaces, unit: '', label: 'lacquered faces' },
 ] as const;
 
-export type Spec = {
-  property: string;
-  /** null until the datasheet supplies it. */
-  value: string | null;
-  /** Test standard, null until supplied. */
-  standard: string | null;
-};
-
-export const specs: Spec[] = [
-  { property: 'Total weight', value: null, standard: null },
-  { property: 'Tensile strength (warp / weft)', value: null, standard: null },
-  { property: 'Tear strength (warp / weft)', value: null, standard: null },
-  { property: 'Adhesion', value: null, standard: null },
-  { property: 'Fire behaviour', value: null, standard: null },
-  { property: 'Light transmission', value: null, standard: null },
-  { property: 'Base fabric', value: null, standard: null },
-  { property: 'Finish', value: null, standard: null },
-];
-
-export const specValue = (property: string) =>
-  specs.find((s) => s.property === property)?.value ?? null;
-
 export const credit = {
-  madeBy: 'SRF, Duratens membrane',
+  membrane: 'PVC with a PVDF lacquer',
   shapedBy: 'UNIKQ, Indore',
 } as const;
 
@@ -115,9 +91,8 @@ export const fabricUi = {
   fanLabel: 'The seven layers of the membrane',
   layerLabel: (l: Layer) => `Layer ${l.id}: ${l.name}`,
   layerOf: (id: LayerId) => `Layer ${id} of 0${layers.length}`,
-  madeByLabel: 'Fabric made by',
+  membraneLabel: 'Membrane',
   shapedByLabel: 'Shaped by',
-  fromDatasheet: 'From datasheet',
   pause: 'Pause',
   play: 'Play',
   pauseLabel: 'Pause the layer tour',
@@ -132,50 +107,15 @@ export const fabricPreview = {
   cta: { label: 'Explore the fabric', href: '/fabric' },
 } as const;
 
-/** The full page at /fabric. */
-/**
- * A fact tile in a text band. A number counts up once (with its unit after it);
- * text is shown as it is; null hides the tile (never fill in a guessed figure).
- */
-export type Stat = {
-  value: number | string | null;
-  /** Written straight after a number, in the same size (e.g. '+'). */
-  after?: string;
-  /** Smaller text after the value (e.g. 'years'). */
-  unit?: string;
-  label: string;
-};
-
-/** Controls shared by the photo sliders. */
+/** Controls of the photo slider. */
 export const sliderUi = {
   slide: (i: number, n: number, name: string) => `${i} of ${n}: ${name}`,
   goTo: (i: number) => `Show slide ${i}`,
   pause: 'Pause slideshow',
   play: 'Play slideshow',
-  illustrative: 'Illustrative image',
 };
 
-/**
- * "Where the fabric is made". Facts as published by SRF for its
- * plant (supplied in the brief). UNIKQ does not own or run this plant: keep the
- * wording that says so.
- */
-export const mill = {
-  eyebrow: 'The mill',
-  title: 'Where the fabric is made',
-  body: 'Our membrane is SRF Duratens. It is produced by SRF at an integrated plant where weaving, coating, printing and lacquering happen on one site.',
-  sliderLabel: 'How the membrane is made',
-  slides: ['millWeaving', 'millCoating', 'millRolls'] as ImageKey[],
-  stats: [
-    { value: 40, after: '+', unit: 'years', label: 'making PVC coated fabrics' },
-    { value: 17, unit: 'million sq. m', label: 'yearly capacity' },
-    { value: 'ISO 9001, 14001, 45001', label: 'certified plant' },
-    { value: 'Yarn to fabric', label: 'on one site' },
-  ] as Stat[],
-  note: 'Facility details as published by SRF. Fabric manufactured by SRF; structures designed and made by UNIKQ.',
-};
-
-/** "What the membrane offers": features of SRF Duratens, in plain words. */
+/** "What the membrane offers": in plain words. */
 export const membraneFeatures = {
   eyebrow: 'In the membrane',
   title: 'What the membrane offers',
@@ -211,9 +151,9 @@ export const membraneFeatures = {
       text: 'Panels weld straight together, without first grinding away the lacquer.',
     },
   ],
-  credit: 'Features of SRF Duratens.',
 } as const;
 
+/** The full page at /fabric. */
 export const fabricPage = {
   breadcrumb: { label: 'Breadcrumb', home: 'Home', current: 'Fabric' },
   hero: {
@@ -230,19 +170,6 @@ export const fabricPage = {
       { id: 'flame', title: 'Flame', text: 'Flame-retardant coating.' },
       { id: 'pull', title: 'Pull', text: 'A woven core built to carry tension.' },
     ],
-    /** Shown after a demo's text only when the spec is supplied. */
-    fireSpec: 'Fire behaviour',
-    tensileSpec: 'Tensile strength (warp / weft)',
-  },
-  specs: {
-    eyebrow: 'Specifications',
-    title: 'The numbers, from the datasheet',
-    lede: 'Values are filled in from the fabric maker’s datasheet for the grade chosen for your project.',
-    caption: 'Membrane specifications: property, value and test standard',
-    property: 'Property',
-    value: 'Value',
-    standard: 'Test standard',
-    cta: { label: 'Request the full datasheet', href: '/#contact' },
   },
   shape: {
     eyebrow: 'How we shape it',

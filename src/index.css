@@ -19,6 +19,7 @@
   --color-sky-soft: #ccf4fe;
   --color-blue: #1565c0;
   --color-rama: #00897b;
+  --color-azure: #0096d6; /* sky, deep enough for large text on white */
   --color-paper: #ffffff;
   --color-mist: #f3f7fb;
   --color-muted: #55657c;
@@ -121,7 +122,7 @@
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-/* Part headings inside a section that already has its H2 (e.g. the /fabric partner block). */
+/* Part headings inside a section that already has its H2 (e.g. "Our fabric" on /fabric). */
 @utility text-h3-lg {
   font-family: var(--font-heading);
   font-size: clamp(24px, 2.8vw, 34px);
@@ -971,9 +972,9 @@
   text-rendering: optimizeLegibility;
 }
 .making-title {
-  font-size: clamp(34px, 5vw, 64px);
+  font-size: clamp(30px, 9.6vw, 56px);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 /* The line height is tighter than the letters: give descenders room inside the mask. */
@@ -984,24 +985,62 @@
 .making-title .split-word > span {
   padding-bottom: 0.2em;
 }
-/* Blue to rama across the two accent words. Filled per word, because a moving
-   word cannot show its parent's background. */
+.making-lead {
+  display: block;
+  color: var(--color-blue);
+}
+/* Azure to rama across the three words. Filled per word, because a moving word
+   cannot show its parent's background. */
+.making-accent {
+  --from: var(--color-azure);
+  --to: var(--color-rama);
+  white-space: nowrap;
+}
 .making-accent .split-word > span {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-blue),
-    color-mix(in srgb, var(--color-blue), var(--color-rama))
-  );
+  background-image: linear-gradient(90deg, var(--a), var(--b));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.making-accent .split-word:last-child > span {
-  background-image: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--color-blue), var(--color-rama)),
-    var(--color-rama)
-  );
+.making-accent .split-word:nth-child(1) {
+  --a: var(--from);
+  --b: color-mix(in srgb, var(--from) 60%, var(--to));
+}
+.making-accent .split-word:nth-child(2) {
+  --a: color-mix(in srgb, var(--from) 60%, var(--to));
+  --b: color-mix(in srgb, var(--from) 40%, var(--to));
+}
+.making-accent .split-word:nth-child(3) {
+  --a: color-mix(in srgb, var(--from) 40%, var(--to));
+  --b: var(--to);
+}
+/* Azure passes 3:1 on white, which is enough only for large or bold text like this. */
+.making-intro {
+  margin-top: 18px;
+  color: var(--color-azure);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+@media (width >= 640px) {
+  .making-title {
+    font-size: clamp(34px, 4.6vw, 66px);
+  }
+  .making-lead {
+    display: inline;
+  }
+  /* The bar between the two halves. */
+  .making-accent::before {
+    content: '';
+    display: inline-block;
+    width: 0.07em;
+    height: 0.82em;
+    margin: 0 0.32em 0 0.1em;
+    border-radius: 1em;
+    background: var(--color-sky);
+    vertical-align: -0.06em;
+  }
 }
 
 /* Desktop: a mosaic with the titles on the photos. A tile opens on hover: its

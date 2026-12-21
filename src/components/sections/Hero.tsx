@@ -1,30 +1,26 @@
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
+import { motion, useReducedMotion, useSpring } from 'framer-motion';
 import { Check } from 'lucide-react';
-import { useRef } from 'react';
 import type { PointerEvent } from 'react';
 import { hero } from '../../data/site';
 import { useBannerCarousel } from '../../hooks/useBannerCarousel';
+import { useScrolledPast } from '../../hooks/useScrollProgress';
 import { clipRise, EASE, fadeUp, staggerParent } from '../../lib/motion';
 import { useReady } from '../../lib/preload';
 import Button from '../ui/Button';
-import CurveDivider from '../ui/CurveDivider';
 import Magnetic from '../ui/Magnetic';
 import SplitText from '../ui/SplitText';
 import { BannerQuote, BannerSlides } from './HeroBanners';
 
+/** Scrolled this far (px), little enough of the hero is left to stop its slideshow. */
+const COVERED_AFTER = 640;
+
 export default function Hero() {
   const ready = useReady();
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const onScreen = useInView(sectionRef, { amount: 0.2 });
-  const carousel = useBannerCarousel(ready && onScreen);
+  // The hero is held in place while the next section covers it (PinnedHero), so it
+  // always counts as on screen: the slideshow stops by scroll distance instead.
+  const covered = useScrolledPast(COVERED_AFTER);
+  const carousel = useBannerCarousel(ready && !covered);
 
   // Pointer parallax on the banners (mouse only).
   const px = useSpring(0, { stiffness: 60, damping: 20 });
@@ -40,29 +36,19 @@ export default function Hero() {
     py.set(0);
   };
 
-  // Scroll parallax: the banners drift slower than the page.
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const scrollY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 120]);
-
   const state = ready ? 'show' : 'hidden';
 
   return (
     <section
-      ref={sectionRef}
       id="top"
       aria-labelledby="hero-title"
       className="surface-navy relative overflow-hidden pt-[var(--nav-h)]"
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      {/* Banner backdrop: scroll and pointer parallax, revealed by an upward wipe. */}
-      <motion.div className="absolute inset-0" style={{ y: scrollY }}>
-        <motion.div className="absolute -inset-6" style={{ x: px, y: py }}>
-          <BannerSlides carousel={carousel} />
-        </motion.div>
+      {/* Banner backdrop: pointer parallax, revealed by an upward wipe. */}
+      <motion.div className="absolute -inset-6" style={{ x: px, y: py }}>
+        <BannerSlides carousel={carousel} />
       </motion.div>
       {/* Light navy scrims: dense only behind the text column (left on desktop,
           top on phones) and around the quote corner, so the photo stays clear. */}
@@ -151,8 +137,6 @@ export default function Hero() {
           <BannerQuote carousel={carousel} />
         </motion.div>
       </div>
-
-      <CurveDivider className="text-paper" />
     </section>
   );
 }

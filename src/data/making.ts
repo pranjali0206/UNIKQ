@@ -1,5 +1,5 @@
 /**
- * "Engineered at every stage": the photo tiles after the homepage hero.
+ * "Built to span | BUILT TO LAST": the photo tiles after the homepage hero.
  *
  * Photos supplied by the client on 21 Dec 2026 (origin unverified; they look
  * AI-generated). To replace one, save it as public/images/making-<name>.webp and
@@ -33,11 +33,11 @@ export const makingSrcSet = (file: string) =>
   ].join(', ');
 
 export const making = {
-  eyebrow: "How it's made",
-  titleLead: 'Engineered at ',
-  titleAccent: 'every stage',
-  intro:
-    'A tensile roof is only as good as the fabric in it. We control what goes into ours, from the yarn it starts with to the last welded seam.',
+  // Shown side by side with a bar between them; stacked on phones.
+  titleLead: 'Built to span',
+  titleAccent: 'BUILT TO LAST',
+  // One line each from 640px.
+  intro: ['Tensile structures engineered', 'for strength, daylight and long life'],
   readMore: 'Read more',
 } as const;
 
@@ -76,7 +76,7 @@ export const makingStages: MakingStage[] = [
     alt: 'Wide white membrane leaving a coating line over steel rollers and winding onto a large roll',
     focus: '58% 50%',
     wash: 'sky',
-    href: '/fabric#mill',
+    href: '/fabric#weaving',
   },
   {
     id: 'workshop',
@@ -88,6 +88,6 @@ export const makingStages: MakingStage[] = [
     alt: 'A worker guiding a welding machine along a seam of white membrane on a long steel table',
     focus: '66% 50%',
     wash: 'blend',
-    href: '/fabric#workshop',
+    href: '/fabric#shaping',
   },
 ];

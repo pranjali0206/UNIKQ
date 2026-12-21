@@ -2,7 +2,6 @@ import { useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { sliderUi } from '../../data/fabric';
 import { portfolio } from '../../data/partner';
 import type { PartnerProduct } from '../../data/partner';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -13,7 +12,7 @@ import { Reveal } from '../ui/Reveal';
 const products: PartnerProduct[] = portfolio.products;
 
 /**
- * SRF's product lines (three are shown). Desktop: a vertical tab list on the left and, on the
+ * Three types of coated fabric. Desktop: a vertical tab list on the left and, on the
  * right, a 4:3 image and the description of the selected line, cross-fading
  * (with a slight zoom) on change. Phones: an accordion, one line open at a time.
  * The first line (the membrane UNIKQ uses) is selected by default.
@@ -40,9 +39,6 @@ function Name({ p }: { p: PartnerProduct }) {
   return (
     <span className="flex min-w-0 flex-col">
       <span className="font-heading text-[16px] leading-snug font-semibold">{p.name}</span>
-      {p.brand && (
-        <span className="text-muted text-[12px] font-semibold tracking-[0.1em]">{p.brand}</span>
-      )}
     </span>
   );
 }
@@ -168,7 +164,6 @@ function Tabs() {
                 <Photo
                   image={item.image}
                   sizes="(min-width: 1024px) 600px, 100vw"
-                  placeholderChip={sliderUi.illustrative}
                   className="size-full"
                   mediaClassName={cn(
                     !reduce && 'transition-transform duration-700 ease-out',
@@ -192,11 +187,6 @@ function Tabs() {
             >
               <p className="font-heading text-navy text-[22px] leading-tight font-semibold">
                 {item.name}
-                {item.brand && (
-                  <span className="text-sky-deep ml-2 text-[14px] tracking-[0.1em]">
-                    {item.brand}
-                  </span>
-                )}
               </p>
               <div className="mt-2">
                 <Detail p={item} />
@@ -258,7 +248,6 @@ function Accordion() {
                 <Photo
                   image={item.image}
                   sizes="100vw"
-                  placeholderChip={sliderUi.illustrative}
                   className="bg-navy aspect-[4/3] rounded-[20px]"
                 />
                 <div className="mt-4">

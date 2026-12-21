@@ -10,7 +10,6 @@
 //   3. Set `file` to '/images/<name>.webp', fill width/height/source/photographer.
 //   4. Keep `placeholder: true` for stock photos; set it to false for real UNIKQ photos.
 // The component switches from the drawing to the photo automatically.
-// Search terms for each slot are listed in README.md.
 
 export type ArtKind =
   | 'cone'
@@ -21,13 +20,7 @@ export type ArtKind =
   | 'pool'
   | 'amphitheater'
   | 'retractable'
-  | 'walkway'
-  | 'loom'
-  | 'coating'
-  | 'rolls'
-  | 'cutting'
-  | 'welding'
-  | 'steel';
+  | 'walkway';
 
 export type ImageEntry = {
   file: string; // '' = not supplied yet; the drawn fallback is shown
@@ -297,61 +290,10 @@ export const images = {
     placeholder: true,
     art: 'cone',
   },
-  // /fabric sliders. No photo yet: each shows its line drawing and the
-  // "Illustrative image" chip. Unsplash/Pexels search terms are in README.md.
-  // The mill slides must never show, or be taken from, SRF's own site.
-  // Mill (a): weaving
-  millWeaving: {
-    ...empty,
-    alt: 'Weaving hall with large white fabric rolls on the looms',
-    width: 1600,
-    height: 1000,
-    art: 'loom',
-  },
-  // Mill (b): coating
-  millCoating: {
-    ...empty,
-    alt: 'Coating line running woven fabric through the coating rollers',
-    width: 1600,
-    height: 1000,
-    art: 'coating',
-  },
-  // Mill (c): finished rolls
-  millRolls: {
-    ...empty,
-    alt: 'Finished white membrane rolls stacked in a warehouse',
-    width: 1600,
-    height: 1000,
-    art: 'rolls',
-  },
-  // Workshop (a): cutting
-  workshopCutting: {
-    ...empty,
-    alt: 'Membrane panels laid out on a long cutting table',
-    width: 1600,
-    height: 1000,
-    art: 'cutting',
-  },
-  // Workshop (b): welding
-  workshopWelding: {
-    ...empty,
-    alt: 'Welding machine joining two membrane panels along a seam',
-    width: 1600,
-    height: 1000,
-    art: 'welding',
-  },
-  // Workshop (c): steel
-  workshopSteel: {
-    ...empty,
-    alt: 'Steel truss being welded in the fabrication shop',
-    width: 1600,
-    height: 1000,
-    art: 'steel',
-  },
-  // Partner block on /fabric ("Our fabric partner"). Every slot here uses a
+  // "Our fabric" block on /fabric. Every slot here uses a
   // free-licence photo from Wikimedia Commons (credited in the footer; none shows
-  // SRF or UNIKQ), with the "Illustrative image" chip. The two finishing-machine
-  // photos have the maker's nameplate blurred. Never take these from srf.com.
+  // UNIKQ). The two finishing-machine
+  // photos have the maker's nameplate blurred.
   'partner-plant': {
     file: '/images/partner-plant.webp',
     alt: 'Looms weaving striped cloth in a textile mill',
@@ -359,19 +301,6 @@ export const images = {
     height: 900,
     source: 'https://commons.wikimedia.org/wiki/File:Weben_Neuthal.jpg',
     photographer: 'Barbara Faissler',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    placeholder: true,
-    art: 'slot',
-  },
-  'partner-weaving': {
-    file: '/images/partner-weaving.webp',
-    alt: 'Jacquard looms weaving white cloth in a mill hall',
-    width: 1600,
-    height: 1000,
-    source:
-      'https://commons.wikimedia.org/wiki/File:2022-10-30_Blick_durch_die_Maschinenhalle_der_Leinenfabrik_Steinhude.jpg',
-    photographer: 'Bernd Schwabe in Hannover',
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     placeholder: true,

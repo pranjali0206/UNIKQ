@@ -12,8 +12,6 @@ type Props = {
   sizes?: string;
   /** Set when the surrounding link already names the image. */
   decorative?: boolean;
-  /** Text of a corner chip shown while the slot holds a placeholder (stock photo or drawing). */
-  placeholderChip?: string;
 };
 
 /**
@@ -27,7 +25,6 @@ export default function Photo({
   priority,
   sizes,
   decorative,
-  placeholderChip,
 }: Props) {
   const entry = images[image];
   const alt = decorative ? '' : entry.alt;
@@ -65,11 +62,6 @@ export default function Photo({
             <CanopyArt kind={entry.art} className="h-full w-full" />
           )}
         </div>
-      )}
-      {placeholderChip && entry.placeholder && (
-        <span className="bg-navy/75 text-paper absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[12px] font-semibold backdrop-blur-sm sm:bottom-4 sm:left-4">
-          {placeholderChip}
-        </span>
       )}
     </div>
   );

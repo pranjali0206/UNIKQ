@@ -13,6 +13,7 @@ const c = {
   'sky-wash': '#E6FAFF',
   blue: '#1565C0',
   rama: '#00897B',
+  azure: '#0096D6',
   paper: '#FFFFFF',
   mist: '#F3F7FB',
   muted: '#55657C',
@@ -66,8 +67,9 @@ const pairs = [
   ['sky-deep', 'paper', 3, 'UI: nav underline, heading rules, card borders on light'],
   ['sky-deep', 'mist', 3, 'UI: selected benefit outline on mist'],
   ['sky', 'paper', 3, 'Sky fills and thick bars on white (shape, not text)', 'deco'],
-  ['blue', 'paper', 4.5, 'Making: eyebrow on white'],
-  ['rama', 'paper', 3, 'Making: end of the gradient in the 34px+ heading'],
+  ['blue', 'paper', 3, 'Making: first half of the 30px+ heading'],
+  ['azure', 'paper', 3, 'Making: heading gradient and 20px bold line'],
+  ['rama', 'paper', 3, 'Making: end of the heading gradient'],
   ['line', 'paper', 3, 'Dividers and resting card borders', 'deco'],
 ];
 

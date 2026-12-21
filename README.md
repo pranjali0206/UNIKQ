@@ -31,12 +31,12 @@ npm run preview    # serve dist/ locally
 src/data/          All copy and facts. Edit text here, never in components.
   site.ts          Contact facts, hero (incl. banner labels), every section's copy, form, footer
   nav.ts           Navbar and footer links
-  making.ts        The four photo tiles after the hero ("Engineered at every stage")
+  making.ts        The four photo tiles after the hero ("Built to span | BUILT TO LAST")
   products.ts      The eight products: name, link slug, image key, short article
   benefits.ts      The six benefits (number, title, text) and the photo in each wheel blade
   process.ts       The five process steps
   fabrics.ts       Fabric guide table and callouts (now on /fabric)
-  fabric.ts        The fabric feature: seven layers, facts, specs, credits, /fabric copy
+  fabric.ts        The fabric feature: seven layers, facts, credits, /fabric copy
   images.ts        Every image slot, plus the hero banners and their quotes
 src/components/    layout/, sections/, ui/ (sections/ProductTile.tsx is one collage tile),
                    fabric/ (FabricLayers and parts shared by both pages), fabric-page/ (/fabric sections)
@@ -49,7 +49,7 @@ src/index.css      Design tokens (colours, fonts, radii, shadows) and global CSS
 
 ## Making tiles
 
-"Engineered at every stage" (`#making`) follows the hero: four photos, each a link to its
+"Built to span | BUILT TO LAST" (`#making`) follows the hero: four photos, each a link to its
 section on `/fabric`. Copy, alt text, panel colours and links are in `src/data/making.ts`,
 the layout and animation in the `.making-*` rules in `src/index.css`. There are two layouts:
 
@@ -196,27 +196,18 @@ buttons back where needed.
 
 ## The fabric feature (homepage preview and /fabric)
 
-- All copy, the seven layers, the three facts, the spec rows and both credits are in
-  `src/data/fabric.ts`. No number is invented: every spec value and test standard is `null`
-  and shows "From datasheet" until it is filled in from the maker's datasheet. When the fire
-  or tensile row gets a value, it also appears under the Flame or Pull demo card.
+- All copy, the seven layers, the three facts and both credits are in
+  `src/data/fabric.ts`. Never invent a number.
 - The illustrations (the hero roll, the four demos, the three shaping drawings) are drawn
   fresh in SVG. In the hero, the sheet the roll lays down is the client's cream knit photo
   (`public/images/texture-roll-fabric.webp`, supplied 19 Dec 2026, origin unverified), tiled
   at half size with mirrored tiles so no seam shows; it is uncovered with a clip that keeps
   pace with the roll, so the knit never stretches. Nothing is taken from the maker's site or brochure.
-- **/fabric order, below the hero (unchanged):** What your roof is made of (the homepage
-  section, larger, no button) → Where the fabric is made (mill slider + navy band) → What the
-  membrane offers (six features) → Where your roof takes shape (workshop slider + cyan band)
+- **/fabric order, below the hero:** What your roof is made of (the homepage
+  section, larger, no button) → Our fabric (below) → What the membrane offers (six features)
   → What it can take → Which fabric to choose → How a tensile structure carries load (the 3D
-  model, moved from the homepage) → Specifications → How we shape it → closing.
-- **Mill band:** the facts are as published by SRF for its plant, kept in
-  `mill` in `src/data/fabric.ts` with the note "Facility details as published by SRF…".
-  Nothing on the page says or implies that UNIKQ owns or runs the plant; keep it that way.
-- **Workshop band:** the figures are in `src/data/workshop.ts` and are all `null`. A null
-  tile is hidden, and the row is hidden while all five are null, so the band shows only
-  its heading and paragraph until real figures are supplied. Never fill in a guess.
-- **Sliders** (`fabric-page/PhotoSlider.tsx`): 4:5 on phones, 16:10 from 640px (capped at
+  model, moved from the homepage) → How we shape it → closing.
+- **Slider** ("Weaving, coating and lacquering", `fabric-page/PhotoSlider.tsx`): 4:5 on phones, 16:10 from 640px (capped at
   88% of the screen height). Cross-fade with a slow 1.05 → 1 zoom, auto-advance every 5 s
   while in view, held while hovered or touched, a pause button in the dots pill, swipe, and
   the arrow, Home and End keys on any control. Slides after the first are mounted only
@@ -250,72 +241,51 @@ buttons back where needed.
   Without SITE_URL no sitemap is written, because a sitemap must hold absolute URLs. Add
   `Sitemap: https://www.your-domain.com/sitemap.xml` to `public/robots.txt` at the same time.
 
-- **Placeholders:** every spec value and test standard; all five workshop figures; the
-  optional workshop photo for each shaping step (`image: null` in `fabricPage.shape.steps`);
-  and all six slider images (below).
+- **Placeholders:** the optional workshop photo for each shaping step (`image: null` in `fabricPage.shape.steps`).
 
-### "Our fabric partner" block (SRF)
+### "Our fabric" block
 
 Sits right after "What your roof is made of" (`fabric-page/PartnerBlock.tsx`,
 `PartnerProducts.tsx`; copy in `src/data/partner.ts`). Header band (the block's only H2),
-then three parts with an H3 each: SRF's product range (three lines: Tensile Architectural
-Membranes, Awnings, Luxury Tent & Pagodas; vertical tabs on desktop, accordion on phones), manufacturing footprint, and textile / coating / lacquering (slider + navy band),
-then a cyan hand-over strip whose button scrolls to "How we shape it".
+then three parts with an H3 each: three types of coated fabric (vertical tabs on desktop,
+accordion on phones), from first thread to final finish, and weaving / coating / lacquering
+(slider + navy band), then a cyan hand-over strip whose button scrolls to "How we shape it".
 
-- Facts are as published by SRF and supplied by the client; the wording is new. The block
-  credits SRF throughout and never says UNIKQ owns the plant or sells these products.
+- The client does not want the fabric's maker named anywhere on the site. Its figures,
+  certificates and machinery were removed with the name, because without it they would read as
+  UNIKQ's own claims. The copy says only that a specialist mill makes the cloth.
 - **UNIKQ designs, makes and sells its structures; it does not install them.** Keep
   installation, on-site work and install times out of all copy, meta tags and the social
   image (`npm run make:images` rebuilds `public/og-image.png` from
   `scripts/make-social-images.mjs`).
-- SRF is shown only as the maker of the fabric. Keep fabrication, installation and any other
-  downstream work out of its copy: that part of the story belongs to UNIKQ.
-- Every partner slot (`partner-plant`, `partner-weaving`, `partner-coating`,
+- Every slot in the block (`partner-plant`, `partner-coating`,
   `partner-lacquering`, `product-01` to `product-03`) now holds a free-licence Wikimedia
-  Commons photo (looms, a jacquard weaving hall, two textile finishing machines with the
+  Commons photo (looms, two textile finishing machines with the
   maker's nameplate blurred, airport membrane canopies, terrace awnings, glamping tents),
-  credited in the footer and marked "Illustrative image". None shows SRF or UNIKQ, and the
-  block names no SRF location. Replace them with photos SRF permits, or UNIKQ's own.
+  credited in the footer. None shows UNIKQ.
+  Replace them with UNIKQ's own photos when there are some.
 - Every image is a slot in `src/data/images.ts` with `art: 'slot'`: until its file is set,
-  it shows a navy panel naming the slot plus the "Illustrative image" chip. Never use images
-  from srf.com unless SRF has given written permission. To add one, save it under the file
-  name below, then set `file`, `width`, `height`, `source` and `photographer` for the slot
-  (keep `placeholder: true` to keep the chip).
+  it shows a navy panel naming the slot. Never use images
+  from another company's website without written permission. To add one, save it under the file
+  name below, then set `file`, `width`, `height`, `source` and `photographer` for the slot.
 
-| Slot                 | File to supply                          | Where                         | Shows                                      |
-| -------------------- | --------------------------------------- | ----------------------------- | ------------------------------------------ |
-| `partner-plant`      | `public/images/partner-plant.webp`      | Manufacturing footprint, 16:9 | Plant exterior or aerial view              |
-| `partner-weaving`    | `public/images/partner-weaving.webp`    | Textile slider, slide 1       | Weaving hall                               |
-| `partner-coating`    | `public/images/partner-coating.webp`    | Textile slider, slide 2       | Coating line                               |
-| `partner-lacquering` | `public/images/partner-lacquering.webp` | Textile slider, slide 3       | Lacquering / printing line                 |
-| `product-01`         | `public/images/product-01.webp`         | Product range panel, 4:3      | Tensile Architectural Membranes (DURATENS) |
-| `product-02`         | `public/images/product-02.webp`         | Product range panel, 4:3      | Awnings (FABAWN)                           |
-| `product-03`         | `public/images/product-03.webp`         | Product range panel, 4:3      | Luxury Tent & Pagodas                      |
-
-### Slider images still to supply
-
-No photo could be downloaded while building, so each slide shows a line drawing on a navy
-panel with an "Illustrative image" chip. To add a photo: download it from Unsplash or Pexels
-(never from SRF's or any other company's website, never hotlinked), save it as WebP (max
-1920px wide) in `public/images`, and fill in `file`, `width`, `height`, `source` and
-`photographer` for its slot in `src/data/images.ts`. Keep `placeholder: true` for stock
-photos (the chip stays); set it to `false` for UNIKQ's own photos (the chip goes). The
-workshop slides should become UNIKQ's own photos.
-
-| Slot              | Shows                                     | Search terms                                                             |
-| ----------------- | ----------------------------------------- | ------------------------------------------------------------------------ |
-| `millWeaving`     | Weaving hall, white fabric rolls on looms | industrial weaving loom, textile mill looms, fabric roll loom            |
-| `millCoating`     | Coating line                              | textile coating machine, fabric coating line, industrial textile rollers |
-| `millRolls`       | Finished white rolls in a warehouse       | white fabric rolls warehouse, textile rolls stack, fabric bolts factory  |
-| `workshopCutting` | Cutting table                             | fabric cutting table, textile cutting factory, industrial cutting table  |
-| `workshopWelding` | Membrane welding                          | PVC fabric welding, tarpaulin welding machine, high frequency welding    |
-| `workshopSteel`   | Steel fabrication                         | steel fabrication welding, welder steel beam, metal workshop sparks      |
+| Slot                 | File to supply                          | Where                   | Shows                           |
+| -------------------- | --------------------------------------- | ----------------------- | ------------------------------- |
+| `partner-plant`      | `public/images/partner-plant.webp`      | From first thread, 16:9 | Plant exterior or aerial view   |
+| `partner-coating`    | `public/images/partner-coating.webp`    | Weaving slider, slide 1 | Coating line                    |
+| `partner-lacquering` | `public/images/partner-lacquering.webp` | Weaving slider, slide 2 | Lacquering / printing line      |
+| `product-01`         | `public/images/product-01.webp`         | Fabric types panel, 4:3 | Tensile Architectural Membranes |
+| `product-02`         | `public/images/product-02.webp`         | Fabric types panel, 4:3 | Awnings                         |
+| `product-03`         | `public/images/product-03.webp`         | Fabric types panel, 4:3 | Luxury Tent & Pagodas           |
 
 ## Decisions I made where the brief was silent
 
 **Hero**
 
-- The banner backdrop has scroll and pointer parallax and a slow push-in, and is revealed
+- The hero holds still while the next section slides up over it, on both pages
+  (`layout/PinnedHero.tsx`, CSS `sticky`). A hero taller than the screen scrolls to its end
+  first. Off under reduced motion.
+- The banner backdrop has pointer parallax and a slow push-in, and is revealed
   by a navy wipe (transform only).
 - The navy scrim is light. It is dense only behind the text column (left on desktop, top on
   phones) and in the quote corner, so the photos stay clear. Text carries a soft navy shadow
@@ -324,7 +294,7 @@ workshop slides should become UNIKQ's own photos.
   request. The pause button remains for accessibility.
 - The hero eyebrow is paper white, not sky, because it sits over photos. The hero CTAs rise
   behind a clip instead of fading: a fade blends the sky button into the navy while it runs.
-- The hero curve below is mist, so it flows into Products.
+- The curve under the hero is the top edge of the next section, so it rises with it.
 
 **Products (collage)**
 

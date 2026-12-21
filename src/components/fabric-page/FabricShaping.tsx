@@ -15,20 +15,20 @@ const LINE = '#FFFFFF';
 const FAINT = 'rgb(255 255 255 / 0.35)';
 const SKY = '#00CCFF';
 
-/** Navy section: three steps, each with a line drawing that plays once in view. */
+/** Three steps, each with a line drawing on a navy panel that plays once in view. */
 export default function FabricShaping() {
   return (
-    <Section id="shaping" labelledBy="shaping-title" tone="navy">
-      <SectionHeading id="shaping-title" tone="dark" eyebrow={copy.eyebrow} title={copy.title} />
+    <Section id="shaping" labelledBy="shaping-title" tone="white">
+      <SectionHeading id="shaping-title" eyebrow={copy.eyebrow} title={copy.title} />
       <RevealGroup as="ol" className="mt-10 grid gap-6 lg:grid-cols-3">
         {copy.steps.map((step, i) => (
           <RevealItem as="li" key={step.id}>
             <Step id={step.id} index={i}>
-              <h3 className="text-h3 text-paper mt-5">
-                <span className="text-sky mr-2 tabular-nums">0{i + 1}</span>
+              <h3 className="text-h3 text-navy mt-5">
+                <span className="text-sky-deep mr-2 tabular-nums">0{i + 1}</span>
                 {step.title}
               </h3>
-              <p className="text-on-navy-muted mt-1.5 text-[15px] leading-snug">{step.text}</p>
+              <p className="text-muted mt-1.5 text-[15px] leading-snug">{step.text}</p>
               {/* Optional workshop photo, set in data/fabric.ts. */}
               {step.image && (
                 <Photo
@@ -53,8 +53,8 @@ function Step({ id, index, children }: { id: StepId; index: number; children: Re
   const play = inView || reduce;
   const delay = reduce ? 0 : 0.15 + index * 0.15;
   return (
-    <div ref={ref} className="rounded-tile border-paper/15 h-full border p-5">
-      <div aria-hidden="true" className="rounded-card bg-paper/5 aspect-[3/2]">
+    <div ref={ref} className="rounded-tile border-line h-full border p-5">
+      <div aria-hidden="true" className="rounded-card bg-navy aspect-[3/2]">
         <svg viewBox="0 0 240 160" className="size-full">
           {id === 'pattern' && <PatternArt play={play} reduce={reduce} delay={delay} />}
           {id === 'weld' && <WeldArt play={play} reduce={reduce} delay={delay} />}

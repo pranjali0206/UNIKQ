@@ -1,5 +1,5 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Factory, Layers, ReceiptText, Ruler, UsersRound } from 'lucide-react';
+import { Layers, ReceiptText, Ruler, ShieldCheck, UsersRound } from 'lucide-react';
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode, RefObject } from 'react';
 import { processSteps } from '../../data/process';
@@ -18,7 +18,7 @@ type Tile = (typeof copy.tiles)[number];
 const icons: Record<string, ReactNode> = {
   layers: <Layers className="size-6" strokeWidth={1.75} />,
   receipt: <ReceiptText className="size-6" strokeWidth={1.75} />,
-  factory: <Factory className="size-6" strokeWidth={1.75} />,
+  shield: <ShieldCheck className="size-6" strokeWidth={1.75} />,
   team: <UsersRound className="size-6" strokeWidth={1.75} />,
   ruler: <Ruler className="size-6" strokeWidth={1.75} />,
 };

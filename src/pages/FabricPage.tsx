@@ -4,20 +4,17 @@ import FabricClosing from '../components/fabric-page/FabricClosing';
 import FabricDemos from '../components/fabric-page/FabricDemos';
 import FabricHero from '../components/fabric-page/FabricHero';
 import FabricShaping from '../components/fabric-page/FabricShaping';
-import FabricSpecs from '../components/fabric-page/FabricSpecs';
 import MembraneFeatures from '../components/fabric-page/MembraneFeatures';
 import PartnerBlock from '../components/fabric-page/PartnerBlock';
-import SliderBand from '../components/fabric-page/SliderBand';
 import FloatingActions from '../components/layout/FloatingActions';
 import Footer from '../components/layout/Footer';
 import MobileActionBar from '../components/layout/MobileActionBar';
 import Navbar from '../components/layout/Navbar';
+import PinnedHero from '../components/layout/PinnedHero';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import FabricGuide from '../components/sections/FabricGuide';
 import FabricPreview from '../components/sections/FabricPreview';
 import HowItWorks from '../components/sections/how-it-works/HowItWorks';
-import { mill } from '../data/fabric';
-import { workshop } from '../data/workshop';
 import { ui } from '../data/site';
 import { interceptAnchorClicks, scrollToHash, startSmoothScroll } from '../lib/smoothScroll';
 
@@ -38,16 +35,14 @@ export default function FabricPage() {
       <ScrollProgress />
       <Navbar />
       <main id="main">
-        <FabricHero />
-        <FabricPreview id="made-of" large weave="basket" />
+        <PinnedHero hero={<FabricHero />} className="shadow-[0_-16px_40px_rgb(11_37_69/0.4)]">
+          <FabricPreview id="made-of" large weave="basket" />
+        </PinnedHero>
         <PartnerBlock />
-        <SliderBand id="mill" copy={mill} tone="navy" />
         <MembraneFeatures />
-        <SliderBand id="workshop" copy={workshop} tone="sky" />
         <FabricDemos />
         <FabricGuide />
         <HowItWorks />
-        <FabricSpecs />
         <FabricShaping />
         <FabricClosing />
       </main>

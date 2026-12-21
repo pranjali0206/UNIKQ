@@ -104,9 +104,9 @@ export const whyUs = {
     },
     {
       kind: 'feature',
-      icon: 'factory',
-      title: 'Fabric by SRF',
-      body: "Membrane from one of India's largest makers of coated fabrics.",
+      icon: 'shield',
+      title: 'Built for the weather',
+      body: 'UV, water and fire resistant fabrics, made for life outdoors.',
     },
     {
       kind: 'feature',
@@ -133,7 +133,7 @@ export const whyUs = {
 export const faq = {
   eyebrow: 'FAQs',
   title: 'Got questions? We have answers.',
-  // UNIKQ makes its structures and sells them; the fabric comes from SRF.
+  // UNIKQ makes its structures and sells them; the fabric comes from a mill.
   items: [
     {
       q: 'What products do you make?',
@@ -153,7 +153,7 @@ export const faq = {
     },
     {
       q: 'What fabric do you use?',
-      a: 'SRF Duratens, a PVC membrane finished with a PVDF lacquer. SRF makes the fabric; we shape it into your structure.',
+      a: 'A PVC coated membrane finished with a PVDF lacquer. It comes to us from a specialist mill as a roll, and we shape it into your structure.',
     },
     {
       q: 'Are your structures weather-resistant and durable?',

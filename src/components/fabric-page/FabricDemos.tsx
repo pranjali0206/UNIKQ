@@ -1,7 +1,7 @@
 import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { fabricPage, specValue } from '../../data/fabric';
+import { fabricPage } from '../../data/fabric';
 import { RevealGroup, RevealItem } from '../ui/Reveal';
 import Section from '../ui/Section';
 import SectionHeading from '../ui/SectionHeading';
@@ -9,12 +9,6 @@ import SectionHeading from '../ui/SectionHeading';
 const copy = fabricPage.demos;
 
 type DemoId = (typeof copy.items)[number]['id'];
-
-/** Text added after a demo's line, only when the datasheet value is supplied. */
-const extra: Partial<Record<DemoId, string | null>> = {
-  flame: specValue(copy.fireSpec),
-  pull: specValue(copy.tensileSpec),
-};
 
 const art: Record<DemoId, ReactNode> = {
   water: <WaterArt />,
@@ -35,7 +29,7 @@ export default function FabricDemos() {
       <RevealGroup as="ul" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {copy.items.map((item) => (
           <RevealItem as="li" key={item.id}>
-            <DemoCard title={item.title} text={item.text} extra={extra[item.id] ?? null}>
+            <DemoCard title={item.title} text={item.text}>
               {art[item.id]}
             </DemoCard>
           </RevealItem>
@@ -45,17 +39,7 @@ export default function FabricDemos() {
   );
 }
 
-function DemoCard({
-  title,
-  text,
-  extra,
-  children,
-}: {
-  title: string;
-  text: string;
-  extra: string | null;
-  children: ReactNode;
-}) {
+function DemoCard({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.5 });
   const [hover, setHover] = useState(false);
@@ -71,10 +55,7 @@ function DemoCard({
         {children}
       </div>
       <h3 className="text-h3 text-navy mt-5">{title}</h3>
-      <p className="text-muted mt-1.5 text-[15px] leading-snug">
-        {text}
-        {extra && <span className="text-navy font-semibold"> {extra}</span>}
-      </p>
+      <p className="text-muted mt-1.5 text-[15px] leading-snug">{text}</p>
     </div>
   );
 }
