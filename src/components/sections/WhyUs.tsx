@@ -1,9 +1,8 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { Layers, ReceiptText, Ruler, ShieldCheck, UsersRound } from 'lucide-react';
+import { Layers, ReceiptText, Ruler, ShieldCheck } from 'lucide-react';
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode, RefObject } from 'react';
 import { whyUs as copy } from '../../data/site';
-import { useCountUp } from '../../hooks/useCountUp';
 import { cn } from '../../lib/cn';
 import { clipRise, EASE } from '../../lib/motion';
 import Button from '../ui/Button';
@@ -16,27 +15,8 @@ const icons: Record<string, ReactNode> = {
   layers: <Layers className="size-6" strokeWidth={1.75} />,
   receipt: <ReceiptText className="size-6" strokeWidth={1.75} />,
   shield: <ShieldCheck className="size-6" strokeWidth={1.75} />,
-  team: <UsersRound className="size-6" strokeWidth={1.75} />,
   ruler: <Ruler className="size-6" strokeWidth={1.75} />,
 };
-
-// Desktop grid is 4 columns; the last two tiles span two columns each.
-const layout = [
-  { span: '', row: 0, col: 0 },
-  { span: '', row: 0, col: 1 },
-  { span: '', row: 0, col: 2 },
-  { span: '', row: 0, col: 3 },
-  { span: 'lg:col-span-2', row: 1, col: 0 },
-  { span: 'lg:col-span-2', row: 1, col: 1 },
-];
-
-// Checkerboard entrance: the "dark squares" first, then the "light" ones,
-// each tile 90ms after the one before.
-const entranceOrder = layout
-  .map((pos, i) => ({ i, parity: (pos.row + pos.col) % 2 }))
-  .sort((a, b) => a.parity - b.parity || a.i - b.i)
-  .map((t) => t.i);
-const entranceDelay = (i: number) => entranceOrder.indexOf(i) * 0.09;
 
 /* ------------------------------------------------------------------------ */
 /* Header: words rise from behind line masks (the shared .split-word CSS).   */
@@ -181,64 +161,7 @@ function Lede({ go }: { go: boolean }) {
 /* Tiles                                                                     */
 /* ------------------------------------------------------------------------ */
 
-function StatValue({ tile, active }: { tile: Extract<Tile, { kind: 'stat' }>; active: boolean }) {
-  const p = useCountUp(active, 1600);
-  const shown = `${Math.round(tile.from * p)}${tile.suffix}`;
-  return (
-    <>
-      <span aria-hidden="true">{shown}</span>
-      <span className="sr-only">{tile.display}</span>
-    </>
-  );
-}
-
-/** 800+ tile: a faint rising line drawn across the lower half. Decorative. */
-function RisingChart() {
-  const line = 'M0 96 L30 90 L60 93 L92 82 L122 85 L154 73 L186 76 L218 62 L260 54';
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 260 100"
-      preserveAspectRatio="xMidYMax slice"
-      className="absolute inset-x-0 bottom-0 h-1/2 w-full"
-    >
-      <defs>
-        <linearGradient id="why-chart-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopOpacity="0.16" className="[stop-color:var(--color-sky)]" />
-          <stop offset="1" stopOpacity="0" className="[stop-color:var(--color-sky)]" />
-        </linearGradient>
-      </defs>
-      <path
-        className="why-chart-area"
-        d={`${line} L260 100 L0 100 Z`}
-        fill="url(#why-chart-fill)"
-      />
-      <path
-        d={line}
-        pathLength={1}
-        fill="none"
-        className="why-chart-line stroke-sky"
-        strokeOpacity={0.6}
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function TileCard({
-  tile,
-  index,
-  live,
-  counting,
-}: {
-  tile: Tile;
-  index: number;
-  live: boolean;
-  counting: boolean;
-}) {
+function TileCard({ tile, index, live }: { tile: Tile; index: number; live: boolean }) {
   const spot = useRef<HTMLSpanElement>(null);
   // Cursor spotlight: mouse and trackpad only, moved with a transform.
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -249,7 +172,7 @@ function TileCard({
 
   return (
     <div
-      className={cn('why-tile flex h-full flex-col p-5 sm:p-6', live && 'is-live')}
+      className={cn('why-tile flex h-full flex-col p-4 sm:p-6', live && 'is-live')}
       // Each ring starts at a different point of its lap.
       style={{ '--ring-delay': `${-index * 1.37}s` } as CSSProperties}
       onPointerMove={onPointerMove}
@@ -257,33 +180,17 @@ function TileCard({
       <span aria-hidden="true" className="why-ring" />
       <span aria-hidden="true" className="why-clip">
         <span ref={spot} className="why-spot" />
-        {tile.kind === 'stat' && <RisingChart />}
       </span>
 
-      {tile.kind === 'stat' ? (
-        <div className="relative flex flex-1 flex-col">
-          <p className="why-stat-num font-heading leading-none font-bold tracking-[-0.02em] tabular-nums">
-            <StatValue tile={tile} active={counting} />
-          </p>
-          <span
-            aria-hidden="true"
-            className="bg-sky mt-4 block h-0.5 w-8 rounded-full shadow-[0_0_10px_rgb(0_204_255/0.9)]"
-          />
-          <p className="text-sky mt-2.5 text-xs font-bold tracking-[0.2em] uppercase">
-            {tile.label}
-          </p>
-        </div>
-      ) : (
-        <div className="relative">
-          <span aria-hidden="true" className="why-icon">
-            {icons[tile.icon]}
-          </span>
-          <h3 className="text-h3 text-paper mt-4">
-            <span className="why-hl">{tile.title}</span>
-          </h3>
-          <p className="text-on-navy-muted mt-1.5 text-[15px]">{tile.body}</p>
-        </div>
-      )}
+      <div className="relative">
+        <span aria-hidden="true" className="why-icon">
+          {icons[tile.icon]}
+        </span>
+        <h3 className="text-h3 text-paper mt-4 max-sm:text-[clamp(15px,5vw,20px)]">
+          <span className="why-hl">{tile.title}</span>
+        </h3>
+        <p className="text-on-navy-muted mt-1.5 text-[15px]">{tile.body}</p>
+      </div>
     </div>
   );
 }
@@ -351,16 +258,15 @@ export default function WhyUs() {
         <ul ref={gridRef} className="relative grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
           {copy.tiles.map((tile, i) => (
             <motion.li
-              key={tile.kind === 'stat' ? tile.label : tile.title}
-              className={cn(layout[i].span)}
+              key={tile.title}
               initial={reduce ? false : { opacity: 0, y: 24 }}
               animate={inView || reduce ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.7, ease: EASE, delay: entranceDelay(i) }}
+              transition={{ duration: 0.7, ease: EASE, delay: i * 0.09 }}
               onAnimationComplete={() =>
                 setEntered((list) => (list[i] ? list : list.map((v, k) => v || k === i)))
               }
             >
-              <TileCard tile={tile} index={i} live={reduce || entered[i]} counting={inView} />
+              <TileCard tile={tile} index={i} live={reduce || entered[i]} />
             </motion.li>
           ))}
         </ul>

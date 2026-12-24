@@ -4,7 +4,7 @@
 
 export const site = {
   brand: 'UNIKQ',
-  descriptor: 'Architectural Fabrics',
+  descriptor: 'Industrial Fabrics',
   // No phone, WhatsApp, email or address on the site for now (client's
   // request, 13 Dec 2026): the details supplied earlier belonged to another
   // business. Enquiries come only through the quote form.
@@ -94,37 +94,23 @@ export const whyUs = {
   /** Phrases in the body set in white with a thin sky underline. */
   bodyHighlights: ['One team', 'clear pricing'],
   cta: { label: 'Get a detailed cost estimate', href: '#contact' },
+  /** One row of four on desktop, two by two below 1024px. */
   tiles: [
-    { kind: 'stat', from: 800, suffix: '+', label: 'Projects completed', display: '800+' },
     {
-      kind: 'feature',
       icon: 'layers',
       title: 'Premium materials',
       body: 'PVC, PVDF and PTFE membranes on engineered steel.',
     },
     {
-      kind: 'feature',
       icon: 'shield',
       title: 'Built for the weather',
       body: 'UV, water and fire resistant fabrics, made for life outdoors.',
     },
+    { icon: 'ruler', title: 'Custom design', body: 'Every structure is drawn for its site.' },
     {
-      kind: 'feature',
       icon: 'receipt',
       title: 'Transparent pricing',
       body: 'A clear estimate before work begins.',
-    },
-    {
-      kind: 'feature',
-      icon: 'team',
-      title: 'One team',
-      body: 'Design and fabrication, from the first drawing to the finished structure.',
-    },
-    {
-      kind: 'feature',
-      icon: 'ruler',
-      title: 'Custom design',
-      body: 'Every structure is drawn for its site.',
     },
   ],
 } as const;
@@ -244,7 +230,7 @@ export const ui = {
   mainNav: 'Main',
   mobileNav: 'Mobile',
   quoteCta: 'Get free quote',
-  homeLabel: 'UNIKQ Architectural Fabrics, back to top',
+  homeLabel: 'UNIKQ Industrial Fabrics, back to top',
   top: 'Top',
   topLabel: 'Back to top',
   quickActions: 'Quick actions',

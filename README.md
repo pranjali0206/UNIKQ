@@ -1,4 +1,4 @@
-# UNIKQ Architectural Fabrics: homepage
+# UNIKQ Industrial Fabrics: homepage
 
 The UNIKQ homepage (route `/`), built with React 19, TypeScript, Vite, Tailwind CSS 4,
 Framer Motion, Lenis, roughjs and React Three Fiber. Its one job: get a quote enquiry through the
@@ -358,11 +358,11 @@ accordion on phones), from first thread to final finish, and weaving / coating /
   glass with a sky border; a light travels round each border once every 6s, each tile
   starting at a different point. Tiles lift 6px and glow on hover or keyboard focus, and a
   spotlight follows a mouse pointer (never on touch).
-- The two stats count up once. Their size is `clamp(56px, 6vw, 84px)`, capped at 11.5vw so
-  "800+" still fits its tile on 360-390px phones (about 41px there).
+- Four benefits: one row on desktop, two by two below 1024px. Edit them in `whyUs.tiles` in
+  `src/data/site.ts`.
 - "UNIKQ" in the heading, and "One team" and "clear pricing" in the paragraph, are
   highlighted. The phrases are listed in `whyUs` in `src/data/site.ts`.
-- Under reduced motion the borders are plain sky: nothing travels, counts or drifts.
+- Under reduced motion the borders are plain sky: nothing travels or drifts.
 
 **How it works (3D)** (on /fabric, id `how-it-works`)
 
@@ -383,7 +383,6 @@ accordion on phones), from first thread to final finish, and weaving / coating /
 
 **Other sections**
 
-- In Why us, the last two tiles span two columns.
 - Section edges fade into each other with gradient bands.
 - The FAQ accordion animates its height, as the brief asked.
 - Contact is styled as a sketchbook page:
@@ -417,7 +416,7 @@ These checks ran in headless Chrome against `npm run preview`:
 - **Widths:** 360, 390, 768, 1024, 1440 and 1920px, plus reduced motion at 1024 and 1440px.
 - **Layout:** no horizontal scroll; one h1, eight h2s, every section labelled; all tap
   targets at least 44px.
-- **Behaviour:** no console errors or warnings; every reveal ends visible; the stat reaches "800+"; JSON-LD is present. The benefits tour advances, holds on hover, pauses, stops
+- **Behaviour:** no console errors or warnings; every reveal ends visible; JSON-LD is present. The benefits tour advances, holds on hover, pauses, stops
   when a benefit is picked, and stays still under reduced motion. No product tiles overlap,
   and every photo loads.
 - **3D:** all four model labels render inside the canvas. Under reduced motion the static

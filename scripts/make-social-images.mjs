@@ -20,7 +20,7 @@ const og = `
   </g>
   <text x="96" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="600" letter-spacing="26" fill="#FFFFFF">UNIKQ</text>
   <rect x="98" y="290" width="64" height="5" rx="2.5" fill="#00CCFF"/>
-  <text x="98" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="7" fill="#C9D8EA">ARCHITECTURAL FABRICS</text>
+  <text x="98" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="7" fill="#C9D8EA">INDUSTRIAL FABRICS</text>
   <text x="96" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="600" fill="#FFFFFF">Tensile fabric structures, designed and made.</text>
   <text x="96" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#C9D8EA">800+ projects · designed for your site</text>
 </svg>`;

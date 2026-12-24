@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn';
+import { site } from '../../data/site';
 import { logoUrl } from '../../lib/logo';
 
 /**
@@ -19,7 +20,7 @@ export default function Logo({ on = 'light', showDescriptor = true, className }:
     return (
       <img
         src={url}
-        alt="UNIKQ Architectural Fabrics"
+        alt={`${site.brand} ${site.descriptor}`}
         width={150}
         height={48}
         className={cn('h-10 w-auto', className)}
@@ -35,7 +36,7 @@ export default function Logo({ on = 'light', showDescriptor = true, className }:
           on === 'light' ? 'text-navy' : 'text-paper',
         )}
       >
-        UNIKQ
+        {site.brand}
       </span>
       {showDescriptor && (
         <span
@@ -48,7 +49,7 @@ export default function Logo({ on = 'light', showDescriptor = true, className }:
             aria-hidden="true"
             className={cn('h-0.5 w-3 rounded-full', on === 'light' ? 'bg-sky-deep' : 'bg-sky')}
           />
-          Architectural Fabrics
+          {site.descriptor}
         </span>
       )}
     </span>

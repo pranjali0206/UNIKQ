@@ -103,12 +103,12 @@ export default function Hero() {
 
             <motion.div variants={clipRise} className="mt-8 flex flex-wrap gap-3">
               <Magnetic>
-                <Button href={hero.primary.href} arrow>
+                <Button href={hero.primary.href} variant="ghost-dark">
                   {hero.primary.label}
                 </Button>
               </Magnetic>
               <Magnetic>
-                <Button href={hero.secondary.href} variant="ghost-dark">
+                <Button href={hero.secondary.href} arrow>
                   {hero.secondary.label}
                 </Button>
               </Magnetic>

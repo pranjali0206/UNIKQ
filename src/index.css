@@ -477,20 +477,8 @@
   }
 }
 
-/* Stat numbers: sky to white, soft neon glow (drop-shadow keeps the
-   gradient fill clean, where a text-shadow would paint over it). */
-.why-stat-num {
-  /* 56px to 84px; on narrow phones it shrinks (11.5vw) so "800+" fits its tile. */
-  font-size: min(clamp(56px, 6vw, 84px), 11.5vw);
-  background-image: linear-gradient(180deg, var(--color-sky), var(--color-paper));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 24px rgb(0 204 255 / 0.45));
-}
 @media (forced-colors: active) {
-  .why-gradient-text,
-  .why-stat-num {
+  .why-gradient-text {
     background: none;
     color: CanvasText;
   }
@@ -551,19 +539,6 @@
   .why-tile.is-live .why-icon svg :is(path, line, circle, rect, polyline, polygon, ellipse) {
     animation: why-draw 1.2s var(--ease-reveal) forwards;
   }
-  .why-chart-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-  }
-  .why-chart-area {
-    opacity: 0;
-  }
-  .why-tile.is-live .why-chart-line {
-    animation: why-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-  .why-tile.is-live .why-chart-area {
-    animation: why-fade 900ms ease-out 1.2s forwards;
-  }
 
   /* Button: a light sheen sweeps across every 5 seconds. */
   .why-cta::before {
@@ -584,11 +559,6 @@
 @keyframes why-draw {
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes why-fade {
-  to {
-    opacity: 1;
   }
 }
 @keyframes why-sheen {
