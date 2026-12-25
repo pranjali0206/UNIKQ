@@ -88,7 +88,7 @@ export const benefits = {
 
 export const whyUs = {
   title: 'Why choose UNIKQ?',
-  body: 'Every site is different, so we start with yours. One team measures your space, designs a structure to fit it and sees it through to the finished product, with clear pricing at every step.',
+  body: 'Every project is different, so we start with yours. One team designs a structure to the requirements you share with us and sees it through to the finished product, with clear pricing at every step.',
   /** Word in the title set in a sky gradient with a hand-drawn underline. */
   titleHighlight: 'UNIKQ',
   /** Phrases in the body set in white with a thin sky underline. */

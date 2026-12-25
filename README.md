@@ -226,9 +226,12 @@ buttons back where needed.
   with a numbered marker on each of its seven layers (a row of buttons under it on phones).
   The marker positions are `layerY` in `fabricLayersImage` in `src/data/images.ts`;
   re-measure them if the image is replaced.
-- Homepage preview: the photo settles in as the section scrolls in. If nobody picks a layer it steps
-  01 to 07 every 3 seconds (starting after 04, the default); it stops on the first pick, and a
-  Pause button stops it too (needed for WCAG 2.2.2). Under reduced motion it starts paused.
+- "What your roof is made of" (both pages): the photo opens as the section scrolls in. While the
+  photo is on screen the card steps 01 to 07 on its own every 2 seconds (`AUTO_MS` in
+  `FabricPreview.tsx`) and starts over; nothing is held, so scrolling simply moves on. It
+  starts again from 01 each time the section comes back into view. Picking a layer pauses the
+  tour there, and Play carries on (the Pause button is needed for WCAG 2.2.2). Under reduced
+  motion it starts paused.
 - **Canonical URL and sitemap.** The domain is not known yet, so each page gets a root-relative
   canonical link. Build with the live address to make them absolute and to write
   `dist/sitemap.xml` (listing / and /fabric):

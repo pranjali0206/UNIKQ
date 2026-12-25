@@ -63,7 +63,8 @@ export const layers: Layer[] = [
   },
 ];
 
-export const defaultLayer: LayerId = '04';
+/** The layer the tour starts on. */
+export const defaultLayer: LayerId = '01';
 
 export const facts = {
   layers: 7,

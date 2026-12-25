@@ -1,4 +1,4 @@
-import { useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useInView, useReducedMotion, useScroll } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { defaultLayer, fabricPreview as copy, fabricUi, layers } from '../../data/fabric';
@@ -13,7 +13,7 @@ import Section from '../ui/Section';
 import SectionHeading from '../ui/SectionHeading';
 
 /** The tour moves to the next layer this often (ms). */
-const AUTO_MS = 3000;
+const AUTO_MS = 2000;
 
 const nextLayer = (id: LayerId): LayerId => {
   const i = layers.findIndex((l) => l.id === id);
@@ -32,50 +32,53 @@ type Props = {
 /**
  * "What your roof is made of": the membrane cutaway photo settles in as the
  * section scrolls into view, with a numbered marker on each of its seven
- * layers; a detail card names the selected layer. On the homepage a button leads to
+ * layers; a detail card names the layer, stepping through them on its own (see
+ * the tour below). On the homepage a button leads to
  * /fabric; on /fabric the same section is shown larger, without it.
  */
 export default function FabricPreview({ id = 'fabric', large = false, weave = 'canvas' }: Props) {
   const reduce = useReducedMotion() ?? false;
-  const wrapRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
 
-  // Openness follows scroll: 0 as the section enters, 1 after the first 60%.
-  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start end', 'end end'] });
-  const openness = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
+  // The photo opens as it scrolls in, and is fully open once all of it is on screen.
+  const { scrollYProgress: openness } = useScroll({
+    target: photoRef,
+    offset: ['start end', 'end end'],
+  });
 
-  // Until a layer is picked, the card steps through the layers every 3s
-  // while the photo is on screen. The first pick stops it for good; the button
-  // pauses or restarts it. Under reduced motion it starts paused.
-  const [picked, setPicked] = useState<LayerId | null>(null);
-  const [autoId, setAutoId] = useState<LayerId>(defaultLayer);
+  // The tour: while the photo is on screen, the card steps 01 to 07 every 2s on
+  // its own, then starts over; no scrolling is needed, and scrolling simply moves
+  // on to the next section. It starts again from 01 each time the section comes
+  // back into view. Picking a layer pauses it there; Play carries on from it.
+  // Under reduced motion it starts paused.
+  const [shown, setShown] = useState<LayerId>(defaultLayer);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const onScreen = useInView(photoRef, { amount: 0.5 });
-  const running = playing && picked === null && onScreen;
+  const running = playing && onScreen;
   useEffect(() => {
     if (!running) return;
-    const id = window.setTimeout(() => setAutoId(nextLayer), AUTO_MS);
+    const id = window.setTimeout(() => setShown(nextLayer), AUTO_MS);
     return () => window.clearTimeout(id);
-  }, [running, autoId]);
+  }, [running, shown]);
+  // Leaving the screen while playing rewinds the tour to 01 (set during render,
+  // the React pattern for state that follows a changed value).
+  const [wasOnScreen, setWasOnScreen] = useState(onScreen);
+  if (wasOnScreen !== onScreen) {
+    setWasOnScreen(onScreen);
+    if (!onScreen && playing) setShown(defaultLayer);
+  }
 
-  const shown = picked ?? autoId;
-  const layer = layers.find((l) => l.id === shown) ?? layers[3];
+  const layer = layers.find((l) => l.id === shown) ?? layers[0];
   const select = (id: LayerId) => {
     setPlaying(false);
-    setPicked(id);
+    setShown(id);
   };
-  const togglePlay = () => {
-    if (playing) setPlaying(false);
-    else {
-      setPicked(null);
-      setPlaying(true);
-    }
-  };
+  const togglePlay = () => setPlaying((p) => !p);
 
   return (
-    <div ref={wrapRef}>
+    <div>
       <Section
         id={id}
         labelledBy={`${id}-title`}
